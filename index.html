@@ -274,9 +274,17 @@
             <h2 class="font-bold text-sm text-[#33303E]">Bảng giá cổ phiếu</h2>
             <span class="text-[11px] text-[#6E6A7C]">Đơn vị: VND</span>
           </div>
-          <div class="relative mb-3">
+          <div class="relative mb-2">
             <i data-lucide="search" class="w-3.5 h-3.5 text-[#6E6A7C] absolute left-3 top-1/2 -translate-y-1/2"></i>
-            <input id="watchlist-search" type="text" placeholder="Tìm mã (VD: FPT, HPG...)" class="w-full pl-8 pr-3 py-1.5 rounded-xl bg-[#FAF7F5] border border-[#EDE6DF] text-xs focus:outline-none focus:border-[#7C72BA]" />
+            <input id="watchlist-search" type="text" placeholder="Tìm mã (VD: FPT, SHS, ACV, AAPL...)" class="w-full pl-8 pr-3 py-1.5 rounded-xl bg-[#FAF7F5] border border-[#EDE6DF] text-xs focus:outline-none focus:border-[#7C72BA]" />
+          </div>
+          <div id="exchange-filters" class="flex flex-wrap gap-1 mb-2.5">
+            <button data-ex="ALL" class="ex-filter-btn px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#7C72BA] text-white">Tất cả</button>
+            <button data-ex="HoSE" class="ex-filter-btn px-2 py-0.5 rounded-full text-[10px] font-medium bg-[#FAF7F5] text-[#6E6A7C] hover:bg-[#F1EFFB]">HoSE</button>
+            <button data-ex="HNX" class="ex-filter-btn px-2 py-0.5 rounded-full text-[10px] font-medium bg-[#FAF7F5] text-[#6E6A7C] hover:bg-[#F1EFFB]">HNX</button>
+            <button data-ex="UPCoM" class="ex-filter-btn px-2 py-0.5 rounded-full text-[10px] font-medium bg-[#FAF7F5] text-[#6E6A7C] hover:bg-[#F1EFFB]">UPCoM</button>
+            <button data-ex="NASDAQ" class="ex-filter-btn px-2 py-0.5 rounded-full text-[10px] font-medium bg-[#FAF7F5] text-[#6E6A7C] hover:bg-[#F1EFFB]">NASDAQ</button>
+            <button data-ex="Crypto" class="ex-filter-btn px-2 py-0.5 rounded-full text-[10px] font-medium bg-[#FAF7F5] text-[#6E6A7C] hover:bg-[#F1EFFB]">Crypto</button>
           </div>
           <div id="watchlist-container" class="space-y-1.5 max-h-[380px] overflow-y-auto pr-1"></div>
         </div>
@@ -351,7 +359,7 @@
           <div class="space-y-3">
             <div class="flex items-center justify-between">
               <h2 class="font-bold text-sm text-[#33303E]">Đặt lệnh mô phỏng</h2>
-              <span class="text-[11px] font-medium text-[#7C72BA] bg-[#F1EFFB] px-2 py-0.5 rounded-full">Lô 100 cp</span>
+              <span id="order-lot-badge" class="text-[11px] font-medium text-[#7C72BA] bg-[#F1EFFB] px-2 py-0.5 rounded-full">Lô 100 cp</span>
             </div>
 
             <!-- Buy / Sell Toggle -->
@@ -935,6 +943,7 @@
   const INITIAL_CASH = 500_000_000;
   const FEE_RATE = 0.0015; // 0.15%
   const SELL_TAX_RATE = 0.001; // 0.1%
+  const USD_VND_RATE = 25992.5; // Tham chiếu tỷ giá 24/12/2026
 
   const BASE_STOCKS = [
     { symbol: 'FPT', name: 'CTCP FPT', exchange: 'HoSE', sector: 'Công nghệ', basePrice: 47100, initChangePct: 3.52, volM: 8.43, pe: 9.1, pb: 2.1, eps: 5212, roe: 24.3, divYield: 4.2, drift: 0.0005, sigma: 0.019 },
@@ -946,7 +955,16 @@
     { symbol: 'VIC', name: 'Tập đoàn Vingroup', exchange: 'HoSE', sector: 'Đa ngành', basePrice: 236800, initChangePct: 0.34, volM: 1.10, pe: 28.5, pb: 3.1, eps: 8308, roe: 9.2, divYield: 0.0, drift: 0.0002, sigma: 0.021 },
     { symbol: 'PNJ', name: 'Vàng bạc Đá quý Phú Nhuận', exchange: 'HoSE', sector: 'Bán lẻ', basePrice: 12050, initChangePct: -1.23, volM: 5.03, pe: 10.2, pb: 1.7, eps: 1181, roe: 16.9, divYield: 3.8, drift: 0.0002, sigma: 0.023 },
     { symbol: 'BTC', name: 'Bitcoin (Live API)', exchange: 'Crypto', sector: 'Tiền số', basePrice: 2450000000, initChangePct: 1.20, volM: 0, pe: 0, pb: 0, eps: 0, roe: 0, divYield: 0, drift: 0.0003, sigma: 0.006, isCrypto: true, cgId: 'bitcoin', lotSize: 1 },
-    { symbol: 'ETH', name: 'Ethereum (Live API)', exchange: 'Crypto', sector: 'Tiền số', basePrice: 82000000, initChangePct: 0.85, volM: 0, pe: 0, pb: 0, eps: 0, roe: 0, divYield: 0, drift: 0.0003, sigma: 0.008, isCrypto: true, cgId: 'ethereum', lotSize: 1 }
+    { symbol: 'ETH', name: 'Ethereum (Live API)', exchange: 'Crypto', sector: 'Tiền số', basePrice: 82000000, initChangePct: 0.85, volM: 0, pe: 0, pb: 0, eps: 0, roe: 0, divYield: 0, drift: 0.0003, sigma: 0.008, isCrypto: true, cgId: 'ethereum', lotSize: 1 },
+    // Sàn HNX (±10%)
+    { symbol: 'SHS', name: 'CK Sài Gòn - Hà Nội', exchange: 'HNX', sector: 'Chứng khoán', basePrice: 11500, initChangePct: -2.54, volM: 8.80, pe: 14.16, pb: 0.86, eps: 812, roe: 5.9, divYield: 0.0, drift: 0.0002, sigma: 0.025, band: 0.10, lotSize: 100 },
+    { symbol: 'PVS', name: 'Dịch vụ KT Dầu khí VN', exchange: 'HNX', sector: 'Dầu khí', basePrice: 25300, initChangePct: 0.00, volM: 2.10, pe: 7.5, pb: 0.99, eps: 3370, roe: 12.8, divYield: 2.8, drift: 0.0003, sigma: 0.024, band: 0.10, lotSize: 100 },
+    // Sàn UPCoM (±15%)
+    { symbol: 'ACV', name: 'Cảng Hàng không VN', exchange: 'UPCoM', sector: 'Hàng không', basePrice: 33300, initChangePct: 3.10, volM: 0.93, pe: 11.02, pb: 1.52, eps: 2947, roe: 14.43, divYield: 0.0, drift: 0.0002, sigma: 0.028, band: 0.15, lotSize: 100 },
+    // Sàn NASDAQ (Mỹ — quy đổi theo tỷ giá USD/VND ~25.993)
+    { symbol: 'AAPL', name: 'Apple Inc.', exchange: 'NASDAQ', sector: 'Công nghệ Mỹ', basePrice: Math.round(345.67 * 25992.5), initChangePct: -1.57, volM: 12.93, pe: 38.4, pb: 44.8, eps: 8.98, roe: 120.4, divYield: 0.31, drift: 0.0004, sigma: 0.016, isUS: true, usdPrice: 345.67, band: 0.50, lotSize: 1 },
+    { symbol: 'NVDA', name: 'NVIDIA Corp.', exchange: 'NASDAQ', sector: 'Bán dẫn AI', basePrice: Math.round(141.83 * 25992.5), initChangePct: 0.72, volM: 45.0, pe: 15.1, pb: 12.8, eps: 9.35, roe: 91.3, divYield: 0.54, drift: 0.0005, sigma: 0.032, isUS: true, usdPrice: 141.83, band: 0.50, lotSize: 1 },
+    { symbol: 'TSLA', name: 'Tesla Inc.', exchange: 'NASDAQ', sector: 'Xe điện', basePrice: Math.round(393.52 * 25992.5), initChangePct: -0.13, volM: 32.0, pe: 65.0, pb: 14.0, eps: 6.05, roe: 15.0, divYield: 0.0, drift: 0.0003, sigma: 0.030, isUS: true, usdPrice: 393.52, band: 0.50, lotSize: 1 }
   ];
 
   // Seeded pseudo-random so initial 90-day curves look stable & clean
@@ -1217,6 +1235,7 @@
   const state = {
     activeTab: 'trading',
     selectedSymbol: 'FPT',
+    exchangeFilter: 'ALL',
     chartRange: 60,
     showSMA: true,
     showBB: false,
@@ -1706,7 +1725,11 @@
   function renderWatchlist() {
     const q = (document.getElementById('watchlist-search').value || '').trim().toLowerCase();
     const container = document.getElementById('watchlist-container');
-    const filtered = state.stocks.filter(s => s.symbol.toLowerCase().includes(q) || s.name.toLowerCase().includes(q) || s.sector.toLowerCase().includes(q));
+    const filtered = state.stocks.filter(s => {
+      const matchEx = state.exchangeFilter === 'ALL' || s.exchange === state.exchangeFilter;
+      const matchQ = s.symbol.toLowerCase().includes(q) || s.name.toLowerCase().includes(q) || s.sector.toLowerCase().includes(q) || s.exchange.toLowerCase().includes(q);
+      return matchEx && matchQ;
+    });
     container.innerHTML = filtered.map(s => {
       const chg = s.currentPrice - s.prevPrice;
       const pct = s.prevPrice ? (chg / s.prevPrice) * 100 : 0;
@@ -1721,7 +1744,7 @@
               <span class="font-bold text-xs text-[#33303E]">${s.symbol}</span>
               ${s.liveSynced ? '<span class="px-1 py-0.2 rounded text-[9px] font-bold bg-[#E8F4EE] text-[#2F684F]">LIVE</span>' : `<span class="text-[10px] text-[#6E6A7C]">${s.sector}</span>`}
             </div>
-            <div class="text-[10px] text-[#6E6A7C] truncate max-w-[125px]">${s.name}</div>
+            <div class="text-[10px] text-[#6E6A7C] truncate max-w-[125px]">${s.exchange} • ${s.name}${s.isUS ? ' ($' + (s.currentPrice / USD_VND_RATE).toFixed(2) + ')' : ''}</div>
           </div>
           <div class="text-right">
             <div class="font-bold text-xs tabular-nums text-[#33303E]">${s.currentPrice.toLocaleString('vi-VN')}</div>
@@ -1762,7 +1785,11 @@
     const pct = s.prevPrice ? (chg / s.prevPrice) * 100 : 0;
     document.getElementById('chart-symbol').textContent = s.symbol;
     document.getElementById('chart-sector').textContent = s.sector;
-    document.getElementById('chart-name').textContent = `${s.name} • Sàn ${s.exchange} • P/E ${s.pe}x`;
+    const bandTxt = s.isUS ? 'Không biên độ' : s.isCrypto ? '24/7' : `±${Math.round((s.band || 0.07) * 100)}%`;
+    const usdTxt = s.isUS ? ` • ~$${(s.currentPrice / USD_VND_RATE).toFixed(2)}` : '';
+    document.getElementById('chart-name').textContent = `${s.name} • Sàn ${s.exchange} (${bandTxt})${usdTxt}${s.pe ? ' • P/E ' + s.pe + 'x' : ''}`;
+    const lotBadge = document.getElementById('order-lot-badge');
+    if (lotBadge) lotBadge.textContent = `Lô ${s.lotSize || 100} cp`;
     document.getElementById('chart-price').textContent = fmtVND(s.currentPrice);
     const chgEl = document.getElementById('chart-change');
     chgEl.textContent = `${chg >= 0 ? '+' : ''}${Math.round(chg).toLocaleString('vi-VN')} (${pct >= 0 ? '+' : ''}${fmtNum(pct, 2)}%)`;
@@ -1871,8 +1898,9 @@
       const u2 = Math.random();
       const z = Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
       const rawRet = (s.drift * 0.25) + tickSigma * z;
-      const ret = Math.max(-0.07, Math.min(0.07, rawRet));
-      const rounding = s.isCrypto ? 1000 : 50;
+      const limit = s.band || 0.07;
+      const ret = Math.max(-limit, Math.min(limit, rawRet));
+      const rounding = s.isCrypto ? 1000 : s.isUS ? 100 : 50;
       const next = Math.max(1000, Math.round((s.currentPrice * (1 + ret)) / rounding) * rounding);
       state.flashMap[s.symbol] = next > s.currentPrice ? 'up' : next < s.currentPrice ? 'down' : '';
       s.currentPrice = next;
@@ -1912,8 +1940,9 @@
   function submitOrder() {
     const s = getStock(state.selectedSymbol);
     const qty = parseInt(document.getElementById('order-qty').value || '0', 10);
-    if (!qty || qty <= 0 || qty % 100 !== 0) {
-      showToast('Khối lượng đặt phải là bội số của 100 cổ phiếu!', 'error');
+    const reqLot = s.lotSize || 100;
+    if (!qty || qty <= 0 || qty % reqLot !== 0) {
+      showToast(`Khối lượng đặt mã ${s.symbol} (${s.exchange}) phải là bội số của ${reqLot}!`, 'error');
       return;
     }
     const execPrice = state.orderType === 'MP'
@@ -2623,6 +2652,16 @@
 
   // Trading Controls
   document.getElementById('watchlist-search').addEventListener('input', renderWatchlist);
+  document.querySelectorAll('.ex-filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.exchangeFilter = btn.dataset.ex;
+      document.querySelectorAll('.ex-filter-btn').forEach(b => {
+        b.className = 'ex-filter-btn px-2 py-0.5 rounded-full text-[10px] font-medium bg-[#FAF7F5] text-[#6E6A7C] hover:bg-[#F1EFFB]';
+      });
+      btn.className = 'ex-filter-btn px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#7C72BA] text-white';
+      renderWatchlist();
+    });
+  });
   document.getElementById('btn-sim-toggle').addEventListener('click', toggleSimulation);
   document.getElementById('btn-sim-step').addEventListener('click', stepMarket);
   document.getElementById('btn-reset-account').addEventListener('click', () => {
