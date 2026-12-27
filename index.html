@@ -728,7 +728,7 @@
               <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#7C72BA] text-white">CFA Level I • Đủ 10 môn</span>
               <span class="text-[11px] font-semibold text-[#599CC4]">180 câu MCQ • 2 phiên × 135 phút</span>
             </div>
-            <h3 class="text-base sm:text-lg font-bold text-[#33303E]">Bản đồ kiến thức CFA Level I (Cập nhật 2026 & 2027)</h3>
+            <h3 class="text-base sm:text-lg font-bold text-[#33303E]">Giáo trình CFA Level I — Đủ 10 môn kèm ví dụ & bài tập</h3>
             <p class="text-xs text-[#6E6A7C]">Bấm vào từng môn học để xem trọng tâm & công thức cốt lõi. Từ tháng 2/2027, <strong>Quantitative Methods</strong> tăng mạnh lên <strong>11–14%</strong>.</p>
           </div>
           <div class="flex items-center gap-2">
@@ -1973,63 +1973,204 @@
     {
       id: 'ethics', session: 'S1', name: 'Ethical & Professional Standards', short: 'Ethics',
       w2026: [15, 20], w2027: [10, 15], color: '#7C72BA',
-      summary: 'Bộ Quy tắc Đạo đức (Code of Ethics) và 7 Chuẩn mực Hành nghề (Standards of Professional Conduct), cùng tiêu chuẩn GIPS®. Thường là môn trọng số cao nhất và thiên về xử lý tình huống thực tế.',
-      formulas: ['Ưu tiên lợi ích khách hàng (Fiduciary Duty)', 'Không thao túng thị trường & thông tin nội gián', 'Tách biệt rạch ròi sự kiện (Fact) và ý kiến (Opinion)']
+      summary: 'Bộ Quy tắc Đạo đức (Code of Ethics) và 7 Chuẩn mực Hành nghề (Standards of Professional Conduct), cùng tiêu chuẩn báo cáo hiệu suất GIPS®.',
+      lesson: `
+        <ul class="list-disc pl-4 space-y-1">
+          <li><strong>Standard I – Professionalism:</strong> Tuân thủ luật nghiêm ngặt nhất (giữa luật địa phương và chuẩn mực CFA).</li>
+          <li><strong>Standard II – Integrity of Capital Markets:</strong> Tuyệt đối không giao dịch hoặc khuyến khích người khác giao dịch dựa trên <em>thông tin trọng yếu chưa công bố (MNPI)</em>.</li>
+          <li><strong>Standard III – Duties to Clients:</strong> Trung thành, cẩn trọng, ưu tiên lợi ích khách hàng trước lợi ích cá nhân/công ty.</li>
+          <li><strong>Standard V – Investment Analysis:</strong> Mọi khuyến nghị phải có <em>cơ sở hợp lý</em> và phân biệt rõ <strong>sự kiện (Fact)</strong> với <strong>ý kiến (Opinion)</strong>.</li>
+        </ul>
+      `,
+      example: '<strong>Tình huống:</strong> Bạn là chuyên viên phân tích ở Việt Nam và vô tình nghe giám đốc một công ty nói công ty sắp báo lỗ bất ngờ (chưa công bố). Theo <em>Standard II(A)</em>, bạn <strong>không được</strong> bán cổ phiếu đó cho bản thân hay khách hàng trước khi tin được công bố rộng rãi.',
+      formulas: ['Ưu tiên: Khách hàng → Nhà tuyển dụng → Bản thân', 'Không dùng thông tin nội gián (MNPI)', 'Tách bạch Fact vs Opinion trong báo cáo'],
+      quiz: {
+        q: 'Nếu luật nước sở tại cho phép nhưng chuẩn mực CFA nghiêm cấm hành vi đó, người có chứng chỉ CFA phải làm gì?',
+        opts: ['Làm theo luật nước sở tại', 'Tuân theo chuẩn mực nghiêm ngặt hơn (CFA)', 'Hỏi ý kiến khách hàng', 'Tùy quy định công ty'],
+        ans: 1,
+        exp: 'Theo Standard I(A), luôn tuân thủ quy định nghiêm ngặt hơn giữa luật pháp và chuẩn mực CFA.'
+      }
     },
     {
       id: 'quant', session: 'S1', name: 'Quantitative Methods', short: 'Quant',
       w2026: [6, 9], w2027: [11, 14], color: '#5CA384',
-      summary: 'Nền tảng tính toán cho toàn bộ CFA: lãi suất & lợi suất, TVM/DCF, thống kê mô tả, xác suất & Bayes, kiểm định giả thuyết, hồi quy đơn và khoa học dữ liệu tài chính (AI/LLM từ 2027).',
-      formulas: ['PV = PMT·[1−(1+r)⁻ⁿ]/r + FV/(1+r)ⁿ', 'Sharpe = (Rp − Rf) / σp', 'AM ≥ GM ≥ HM  •  Y = b₀ + b₁X + ε'],
-      linkQuant: true
+      summary: 'Nền tảng tính toán của CFA: Lãi suất & lợi suất, TVM/DCF, thống kê, xác suất Bayes, kiểm định giả thuyết, hồi quy đơn và AI/Data Science (từ 2027).',
+      lesson: `
+        <ul class="list-disc pl-4 space-y-1">
+          <li><strong>Time Value of Money (TVM):</strong> 1 đồng hôm nay giá trị hơn 1 đồng ngày mai vì có thể sinh lời ngay hôm nay.</li>
+          <li><strong>AM vs GM vs HM:</strong> Dùng trung bình cộng (AM) để dự báo kỳ tới; dùng trung bình nhân (GM / TWR) để đo hiệu suất quá khứ kép.</li>
+          <li><strong>Kiểm định giả thuyết:</strong> Luôn kiểm tra liệu lợi suất vượt trội (Alpha) đến từ kỹ năng thực hay chỉ do ngẫu nhiên (<em>p-value &lt; 0,05</em>).</li>
+        </ul>
+      `,
+      example: '<strong>Ví dụ TVM:</strong> Gửi 100 triệu ₫ lãi kép 8%/năm trong 3 năm → <code>FV = 100 × (1 + 0,08)³ = 125,97 triệu ₫</code>. Ngược lại, 100 triệu ₫ nhận sau 3 năm với lãi chiết khấu 8% chỉ có hiện giá <code>PV = 100 / (1,08)³ = 79,38 triệu ₫</code>.',
+      formulas: ['PV = FV / (1 + r)ⁿ', 'Sharpe = (Rp − Rf) / σp', 'AM ≥ GM ≥ HM  •  Y = b₀ + b₁X + ε'],
+      linkQuant: true,
+      quiz: {
+        q: 'Một cổ phiếu năm 1 tăng +50%, năm 2 giảm -50%. Trung bình nhân (GM) của 2 năm là bao nhiêu?',
+        opts: ['0%', '-13,4%', '-25%', '+10%'],
+        ans: 1,
+        exp: 'GM = √[(1,5 × 0,5)] − 1 = √0,75 − 1 ≈ -13,4% (trong khi AM là 0%!).'
+      }
     },
     {
       id: 'econ', session: 'S1', name: 'Economics', short: 'Economics',
       w2026: [6, 9], w2027: [6, 9], color: '#599CC4',
-      summary: 'Vi mô (cung–cầu, độ co giãn, 4 cấu trúc thị trường), Vĩ mô (GDP, chu kỳ kinh tế, chính sách tài khóa & tiền tệ), địa chính trị và thị trường ngoại hối (FX).',
-      formulas: ['PED = %ΔQ / %ΔP', 'GDP = C + I + G + (X − M)', 'F / S = (1 + i_quote) / (1 + i_base)']
+      summary: 'Kinh tế vi mô (cung–cầu, độ co giãn, cấu trúc thị trường), vĩ mô (GDP, chu kỳ kinh tế, chính sách tài khóa/tiền tệ) và tỷ giá hối đoái (FX).',
+      lesson: `
+        <ul class="list-disc pl-4 space-y-1">
+          <li><strong>Vi mô:</strong> Doanh nghiệp bán hàng thiết yếu (<em>|PED| &lt; 1</em>) có thể tăng giá mà vẫn tăng tổng doanh thu; độc quyền nhóm (Oligopoly) chú trọng chiến lược đối thủ.</li>
+          <li><strong>Vĩ mô — Tiền tệ vs Tài khóa:</strong> Ngân hàng trung ương (Fed/NHNN) điều tiết lãi suất & cung tiền; Chính phủ điều tiết thuế & chi tiêu công.</li>
+          <li><strong>Ngang giá lãi suất (FX):</strong> Đồng tiền có lãi suất cao hơn thường giao dịch chiết khấu trên thị trường kỳ hạn (forward discount).</li>
+        </ul>
+      `,
+      example: '<strong>Ví dụ PED:</strong> Nếu giá điện tăng +10% mà sản lượng tiêu thụ chỉ giảm -2%, thì <code>PED = -2% / 10% = -0,2</code> (ít co giãn). Doanh thu tổng <code>TR = P × Q</code> tăng vì hiệu ứng tăng giá lớn hơn giảm lượng.',
+      formulas: ['PED = %ΔQ / %ΔP', 'GDP = C + I + G + (X − M)', 'F / S = (1 + i_quote) / (1 + i_base)'],
+      quiz: {
+        q: 'Trong pha Mở rộng (Expansion) của chu kỳ kinh tế, đặc điểm nào thường xảy ra?',
+        opts: ['Thất nghiệp tăng mạnh', 'GDP tăng và thất nghiệp giảm', 'Lạm phát giảm sâu âm', 'Lãi suất luôn về 0%'],
+        ans: 1,
+        exp: 'Khi kinh tế mở rộng, cầu tiêu dùng và đầu tư tăng kéo GDP đi lên và giảm tỷ lệ thất nghiệp.'
+      }
     },
     {
       id: 'fsa', session: 'S1', name: 'Financial Statement Analysis', short: 'FSA',
       w2026: [11, 14], w2027: [11, 14], color: '#DE9666',
-      summary: 'Đọc và phân tích 3 báo cáo tài chính (KQKD, Bảng cân đối, Lưu chuyển tiền tệ), hàng tồn kho (FIFO/LIFO/WAC), tài sản dài hạn, thuế TNDN, chất lượng lợi nhuận và khác biệt IFRS vs US GAAP.',
-      formulas: ['Tài sản = Nợ phải trả + Vốn chủ sở hữu', 'ROE (DuPont) = Net Margin × Asset Turnover × Leverage', 'Current Ratio = Tài sản NH / Nợ NH']
+      summary: 'Phân tích 3 báo cáo tài chính (KQKD, Cân đối kế toán, Lưu chuyển tiền tệ), hàng tồn kho, tài sản dài hạn, thuế TNDN và chất lượng lợi nhuận.',
+      lesson: `
+        <ul class="list-disc pl-4 space-y-1">
+          <li><strong>Ba báo cáo liên kết chặt chẽ:</strong> Lợi nhuận ròng trên KQKD cộng vào lợi nhuận giữ lại trên Bảng CĐKT và là điểm khởi đầu của dòng tiền kinh doanh (CFO).</li>
+          <li><strong>FIFO vs LIFO (khi giá đầu vào tăng):</strong> FIFO cho giá vốn (COGS) thấp hơn → lợi nhuận & thuế cao hơn, tồn kho cuối kỳ sát giá thị trường hơn.</li>
+          <li><strong>Kiểm tra chất lượng lợi nhuận:</strong> Doanh nghiệp tốt thường có <em>CFO ≥ Lợi nhuận ròng</em> (lợi nhuận chuyển thành tiền thật, không kẹt ở phải thu).</li>
+        </ul>
+      `,
+      example: '<strong>Ví dụ DuPont:</strong> Một công ty có biên lợi nhuận ròng <strong>10%</strong>, vòng quay tài sản <strong>1,2x</strong> và đòn bẩy tài sản (Tài sản/VCSH) <strong>2,0x</strong> → <code>ROE = 10% × 1,2 × 2,0 = 24%</code>.',
+      formulas: ['Tài sản = Nợ phải trả + Vốn chủ sở hữu', 'ROE = Net Margin × Asset Turnover × Leverage', 'Current Ratio = TSNH / Nợ NH'],
+      quiz: {
+        q: 'Khi giá hàng hóa đầu vào đang tăng liên tục, phương pháp FIFO so với LIFO sẽ cho:',
+        opts: ['Giá vốn (COGS) cao hơn', 'Lợi nhuận ròng cao hơn', 'Hàng tồn kho cuối kỳ thấp hơn', 'Thuế phải nộp thấp hơn'],
+        ans: 1,
+        exp: 'FIFO xuất hàng cũ giá rẻ trước nên COGS thấp hơn, từ đó làm lợi nhuận gộp và lợi nhuận ròng cao hơn.'
+      }
     },
     {
       id: 'corp', session: 'S1', name: 'Corporate Finance', short: 'Corp Fin',
       w2026: [6, 9], w2027: [6, 9], color: '#8F9AE6',
-      summary: 'Cấu trúc doanh nghiệp & quản trị công ty, vốn lưu động & thanh khoản, thẩm định dự án đầu tư (NPV/IRR/ROIC), cấu trúc vốn Modigliani–Miller và mô hình kinh doanh.',
-      formulas: ['NPV = Σ CFt/(1+r)ᵗ − CF₀', 'CCC = DIO + DSO − DPO', 'WACC = wₑ·rₑ + w_d·r_d·(1 − T)']
+      summary: 'Quản trị công ty, vốn lưu động & thanh khoản (CCC), thẩm định dự án đầu tư (NPV/IRR/ROIC) và cấu trúc vốn tối ưu.',
+      lesson: `
+        <ul class="list-disc pl-4 space-y-1">
+          <li><strong>NPV vs IRR:</strong> Khi 2 dự án loại trừ nhau cho kết quả mâu thuẫn, luôn ưu tiên <strong>NPV</strong> vì NPV đo trực tiếp giá trị tiền tăng thêm cho cổ đông.</li>
+          <li><strong>Chu kỳ chuyển đổi tiền mặt (CCC):</strong> CCC càng ngắn (hoặc âm như mô hình bán lẻ thu tiền ngay) thì doanh nghiệp càng ít bị đọng vốn lưu động.</li>
+          <li><strong>Lá chắn thuế từ nợ:</strong> Chi phí lãi vay được trừ thuế nên chi phí nợ sau thuế là <code>r_d × (1 − T)</code>.</li>
+        </ul>
+      `,
+      example: '<strong>Ví dụ NPV:</strong> Dự án đầu tư ban đầu <code>100 tỷ</code>, thu về <code>60 tỷ</code> năm 1 và <code>65 tỷ</code> năm 2 với chi phí vốn 10% → <code>NPV = 60/1,1 + 65/1,1² − 100 = 54,55 + 53,72 − 100 = +8,26 tỷ ₫ &gt; 0</code> ⇒ <strong>Nên chấp nhận</strong>.',
+      formulas: ['NPV = Σ CFt/(1+r)ᵗ − CF₀', 'CCC = DIO + DSO − DPO', 'WACC = wₑ·rₑ + w_d·r_d·(1 − T)'],
+      quiz: {
+        q: 'Hai dự án loại trừ lẫn nhau có NPV và IRR mâu thuẫn. Theo CFA, bạn chọn dự án theo tiêu chí nào?',
+        opts: ['Dự án có IRR cao hơn', 'Dự án có NPV cao hơn', 'Dự án có vốn đầu tư nhỏ hơn', 'Dự án hoàn vốn nhanh nhất'],
+        ans: 1,
+        exp: 'NPV giả định tái đầu tư ở mức chi phí vốn WACC và đo trực tiếp mức gia tăng giá trị cho cổ đông.'
+      }
     },
     {
       id: 'equity', session: 'S2', name: 'Equities', short: 'Equities',
       w2026: [11, 14], w2027: [11, 14], color: '#4EA88F',
-      summary: 'Tổ chức thị trường cổ phiếu, chỉ số thị trường, phân tích ngành (Porter 5 Forces), định giá DCF (DDM/Gordon, FCFE) và định giá tương đối (P/E, P/B, EV/EBITDA), cùng mô hình CAPM.',
-      formulas: ['Gordon DDM: V₀ = D₁ / (r − g)', 'CAPM: E(R) = Rf + β·[E(Rm) − Rf]', 'P/E dẫn trước = Payout / (r − g)']
+      summary: 'Cấu trúc thị trường cổ phiếu, chỉ số, phân tích ngành (Porter 5 Forces), định giá DCF (Gordon DDM, FCFE) và định giá tương đối (P/E, P/B, EV/EBITDA).',
+      lesson: `
+        <ul class="list-disc pl-4 space-y-1">
+          <li><strong>Hiệu quả thị trường (EMH):</strong> Dạng yếu (giá quá khứ), Bán mạnh (mọi thông tin công khai) và Mạnh (gồm cả thông tin nội bộ).</li>
+          <li><strong>Định giá tuyệt đối (DDM):</strong> Phù hợp với doanh nghiệp trưởng thành chia cổ tức ổn định (ngân hàng, tiện ích).</li>
+          <li><strong>Định giá tương đối (Multiples):</strong> Luôn so sánh <code>P/E</code> hoặc <code>EV/EBITDA</code> với trung bình ngành và tăng trưởng lợi nhuận (PEG).</li>
+        </ul>
+      `,
+      example: '<strong>Ví dụ Gordon DDM:</strong> Cổ phiếu trả cổ tức năm tới <code>D₁ = 2.000 ₫</code>, tăng trưởng dài hạn <code>g = 5%</code>, lãi suất yêu cầu <code>r = 10%</code> → Giá trị hợp lý <code>V₀ = 2.000 / (0,10 − 0,05) = 40.000 ₫</code>.',
+      formulas: ['Gordon DDM: V₀ = D₁ / (r − g)', 'CAPM: E(R) = Rf + β·[E(Rm) − Rf]', 'P/E dẫn trước = Payout / (r − g)'],
+      quiz: {
+        q: 'Nếu cổ phiếu có cổ tức năm tới D₁ = 3.000đ, r = 12% và g = 6%, giá trị nội tại theo Gordon Growth Model là:',
+        opts: ['25.000đ', '35.000đ', '50.000đ', '60.000đ'],
+        ans: 2,
+        exp: 'V₀ = D₁ / (r − g) = 3.000 / (0,12 − 0,06) = 3.000 / 0,06 = 50.000đ.'
+      }
     },
     {
       id: 'fi', session: 'S2', name: 'Fixed Income', short: 'Fixed Inc',
       w2026: [11, 14], w2027: [11, 14], color: '#D66B77',
-      summary: 'Cấu trúc trái phiếu, định giá & lợi suất (YTM, Spot/Forward), đường cong lợi suất, rủi ro lãi suất (Duration & Convexity), phân tích tín dụng và chứng khoán hóa (ABS/MBS).',
-      formulas: ['%ΔP ≈ −ModDur·Δy + ½·Conv·(Δy)²', 'ModDur = MacDur / (1 + y)', 'YTM: giá hiện tại = Σ C/(1+y)ᵗ + Par/(1+y)ⁿ']
+      summary: 'Đặc điểm trái phiếu, mối quan hệ ngược giữa giá và lợi suất (YTM), Duration/Convexity, đường cong lợi suất và rủi ro tín dụng.',
+      lesson: `
+        <ul class="list-disc pl-4 space-y-1">
+          <li><strong>Quy luật vàng trái phiếu:</strong> Lãi suất thị trường (YTM) <strong>tăng</strong> → Giá trái phiếu <strong>giảm</strong> (và ngược lại).</li>
+          <li><strong>Duration (Độ nhạy lãi suất):</strong> Trái phiếu kỳ hạn càng dài và coupon càng thấp thì Duration càng lớn (biến động giá mạnh khi lãi suất đổi).</li>
+          <li><strong>Convexity (Độ lồi):</strong> Hiệu chỉnh phần cong của giá trái phiếu khi lãi suất biến động lớn, luôn có lợi cho nhà đầu tư (giá giảm ít hơn, tăng nhiều hơn xấp xỉ tuyến tính).</li>
+        </ul>
+      `,
+      example: '<strong>Ví dụ Duration:</strong> Một trái phiếu có <code>ModDur = 5</code>. Nếu lợi suất YTM tăng <strong>+1% (+0,01)</strong>, giá trái phiếu sẽ giảm xấp xỉ <code>-5 × 1% = -5%</code>.',
+      formulas: ['%ΔP ≈ −ModDur·Δy + ½·Conv·(Δy)²', 'ModDur = MacDur / (1 + y)', 'YTM & Giá trái phiếu biến động ngược chiều'],
+      quiz: {
+        q: 'Một trái phiếu có Modified Duration = 4. Nếu lãi suất thị trường tăng +0,5%, giá trái phiếu thay đổi xấp xỉ bao nhiêu?',
+        opts: ['+2%', '-2%', '-4%', '+0,5%'],
+        ans: 1,
+        exp: '%ΔP ≈ -ModDur × Δy = -4 × 0,5% = -2%.'
+      }
     },
     {
       id: 'deriv', session: 'S2', name: 'Derivatives & Risk Management', short: 'Derivatives',
       w2026: [5, 8], w2027: [6, 9], color: '#A388C8',
-      summary: 'Nguyên lý không kinh doanh chênh lệch giá (no-arbitrage), cơ chế hợp đồng Forward, Futures, Swap và Quyền chọn (Call/Put), cùng ngang giá quyền chọn Put–Call Parity.',
-      formulas: ['Call Payoff = max(0, Sₜ − X)', 'Put Payoff = max(0, X − Sₜ)', 'Put–Call Parity: c + PV(X) = p + S₀']
+      summary: 'Cơ chế phòng hộ rủi ro bằng Forward, Futures, Swap và Quyền chọn (Call/Put), nguyên lý không chênh lệch giá (No-Arbitrage) & Put-Call Parity.',
+      lesson: `
+        <ul class="list-disc pl-4 space-y-1">
+          <li><strong>Forward vs Futures:</strong> Forward giao dịch OTC linh hoạt (rủi ro đối tác cao); Futures chuẩn hóa trên sàn và ký quỹ hàng ngày (<em>mark-to-market</em>).</li>
+          <li><strong>Quyền chọn (Options):</strong> Người mua trả phí quyền chọn để có <em>quyền</em> (không phải nghĩa vụ) mua (Call) hoặc bán (Put) tại giá thực hiện X.</li>
+          <li><strong>Lỗ tối đa của người mua quyền chọn:</strong> Giới hạn đúng bằng số phí quyền chọn đã trả (premium).</li>
+        </ul>
+      `,
+      example: '<strong>Ví dụ Call Option:</strong> Bạn mua Call FPT giá thực hiện <code>X = 48.000 ₫</code>, phí <code>2.000 ₫</code>. Khi đáo hạn FPT ở <code>55.000 ₫</code> → Payoff = <code>55.000 − 48.000 = 7.000 ₫</code>, lãi ròng = <code>7.000 − 2.000 = 5.000 ₫/cp</code>.',
+      formulas: ['Call Payoff = max(0, Sₜ − X)', 'Put Payoff = max(0, X − Sₜ)', 'Put–Call Parity: c + PV(X) = p + S₀'],
+      quiz: {
+        q: 'Nếu giá cổ phiếu khi đáo hạn là 42.000đ và bạn nắm quyền chọn mua (Call) giá thực hiện 48.000đ, Payoff là:',
+        opts: ['-6.000đ', '0đ', '+6.000đ', '+42.000đ'],
+        ans: 1,
+        exp: 'Call Payoff = max(0, Sₜ − X) = max(0, 42.000 − 48.000) = 0đ (không thực hiện quyền).'
+      }
     },
     {
       id: 'alt', session: 'S2', name: 'Alternative Investments', short: 'Alternatives',
       w2026: [7, 10], w2027: [6, 9], color: '#E09F6E',
-      summary: 'Đặc điểm đầu tư thay thế: Quỹ phòng hộ (Hedge Funds), Private Equity/VC, Bất động sản, Hàng hóa (Commodities), Hạ tầng và tài sản số — vai trò đa dạng hóa danh mục.',
-      formulas: ['Cấu trúc phí phổ biến: 2% quản lý + 20% hiệu suất', 'MOIC = (Phân phối + NAV còn lại) / Vốn góp', 'Thanh khoản thấp & đòi hỏi thẩm định sâu']
+      summary: 'Đầu tư thay thế: Hedge Funds, Private Equity/VC, Bất động sản, Hàng hóa (Commodities), Hạ tầng & tài sản số.',
+      lesson: `
+        <ul class="list-disc pl-4 space-y-1">
+          <li><strong>Vì sao đưa vào danh mục?</strong> Tương quan thấp hơn với cổ phiếu/trái phiếu truyền thống → giúp cải thiện lợi nhuận trên mỗi đơn vị rủi ro.</li>
+          <li><strong>Đánh đổi chính:</strong> Thanh khoản thấp, khó định giá theo ngày, minh bạch thấp hơn và phí quản lý cao hơn.</li>
+          <li><strong>Phí "2 and 20":</strong> 2% phí quản lý trên quy mô quỹ (AUM) cộng 20% phí hiệu suất trên phần lợi nhuận vượt ngưỡng (<em>hurdle rate</em>).</li>
+        </ul>
+      `,
+      example: '<strong>Ví dụ Hedge Fund:</strong> Quỹ có NAV đầu kỳ <code>100 triệu USD</code>, tăng lên <code>120 triệu USD</code> cuối năm, phí quản lý 2% + phí hiệu suất 20% (tính sau phí quản lý, không hurdle): Phí QL = <code>2,4tr</code>, lợi nhuận ròng = <code>17,6tr</code>, phí HS = <code>20% × 17,6 = 3,52tr</code>.',
+      formulas: ['Cấu trúc phí phổ biến: 2% QL + 20% hiệu suất', 'MOIC = (Phân phối + NAV còn lại) / Vốn góp', 'High-Water Mark bảo vệ nhà đầu tư'],
+      quiz: {
+        q: 'Điều khoản "High-Water Mark" trong quỹ phòng hộ (Hedge Fund) có tác dụng gì?',
+        opts: ['Tăng đòn bẩy quỹ', 'Chỉ thu phí hiệu suất khi vượt đỉnh NAV cũ', 'Khóa vốn nhà đầu tư 10 năm', 'Đảm bảo lợi nhuận cố định'],
+        ans: 1,
+        exp: 'High-Water Mark đảm bảo nhà đầu tư không phải trả phí hiệu suất hai lần cho phần bù lỗ lại mức đỉnh cũ.'
+      }
     },
     {
       id: 'pm', session: 'S2', name: 'Portfolio Construction', short: 'Portfolio',
       w2026: [8, 12], w2027: [8, 12], color: '#5D9CC6',
-      summary: 'Lập kế hoạch đầu tư (IPS), đường biên hiệu quả Markowitz, đường thị trường vốn (CML/SML), phân bổ tài sản chiến lược, tài chính hành vi và quản trị rủi ro.',
-      formulas: ['Var(Rp) = wA²σA² + wB²σB² + 2wAwBρσAσB', 'Treynor = (Rp − Rf) / βp', 'Jensen Alpha = Rp − [Rf + βp(Rm − Rf)]']
+      summary: 'Xây dựng IPS, đường biên hiệu quả Markowitz, phân bổ tài sản, mô hình CAPM/SML, đánh giá hiệu suất (Sharpe, Treynor, Jensen Alpha) và tài chính hành vi.',
+      lesson: `
+        <ul class="list-disc pl-4 space-y-1">
+          <li><strong>IPS (Investment Policy Statement):</strong> Kim chỉ nam ghi rõ mục tiêu lợi suất, mức chịu đựng rủi ro, thời gian đầu tư, thanh khoản, thuế & pháp lý.</li>
+          <li><strong>Đa dạng hóa (Diversification):</strong> Chỉ loại bỏ được <em>rủi ro phi hệ thống</em> (riêng từng doanh nghiệp); <em>rủi ro hệ thống</em> (Beta) vẫn còn lại.</li>
+          <li><strong>Thiên lệch hành vi:</strong> Loss Aversion (sợ lỗ gấp ~2 lần thích lãi), Confirmation Bias (chỉ tìm tin ủng hộ quan điểm mình), Overconfidence.</li>
+        </ul>
+      `,
+      example: '<strong>Ví dụ CAPM:</strong> Lãi suất phi rủi ro <code>Rf = 5%</code>, lợi suất thị trường kỳ vọng <code>Rm = 13%</code>, cổ phiếu có <code>β = 1,2</code> → Lợi suất yêu cầu <code>E(R) = 5% + 1,2 × (13% − 5%) = 14,6%</code>.',
+      formulas: ['Var(Rp) = wA²σA² + wB²σB² + 2wAwBρσAσB', 'Treynor = (Rp − Rf) / βp', 'Alpha = Rp − [Rf + βp(Rm − Rf)]'],
+      quiz: {
+        q: 'Đa dạng hóa danh mục với nhiều cổ phiếu ít tương quan sẽ loại bỏ được loại rủi ro nào?',
+        opts: ['Rủi ro hệ thống (Systematic)', 'Rủi ro phi hệ thống (Unsystematic)', 'Rủi ro lạm phát', 'Rủi ro lãi suất toàn thị trường'],
+        ans: 1,
+        exp: 'Đa dạng hóa triệt tiêu rủi ro riêng lẻ (phi hệ thống) của từng công ty, không thể triệt tiêu hoàn toàn rủi ro thị trường chung.'
+      }
     }
   ];
 
@@ -2091,18 +2232,63 @@
     const estQ = `${Math.round(1.8 * cw[0])}–${Math.round(1.8 * cw[1])} câu`;
     detail.innerHTML = `
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <div class="font-bold text-sm text-[#33303E]">${cur.name}</div>
+        <div class="font-bold text-sm sm:text-base text-[#33303E]">${cur.name}</div>
         <span class="px-2 py-0.5 rounded-full text-[10px] font-bold text-white" style="background:${cur.color}">Trọng số ${yr}: ${cw[0]}–${cw[1]}% (~${estQ})</span>
       </div>
       <p class="text-xs text-[#6E6A7C] mb-3">${cur.summary}</p>
-      <div class="space-y-1.5">
-        <div class="text-[10px] font-bold uppercase tracking-wider text-[#7C72BA]">Công thức / Trọng tâm cần nhớ</div>
+
+      <div class="bg-[#FAF9FF] border border-[#E6E1F3] rounded-xl p-3 mb-3 text-xs text-[#33303E] leading-relaxed">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-[#7C72BA] mb-1.5">Bài giảng cốt lõi</div>
+        ${cur.lesson}
+      </div>
+
+      <div class="bg-[#E8F4EE]/60 border border-[#C6E4D4] rounded-xl p-3 mb-3 text-xs text-[#2F5343] leading-relaxed">
+        ${cur.example}
+      </div>
+
+      <div class="space-y-1.5 mb-3">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-[#7C72BA]">Công thức cần nhớ</div>
         <div class="grid grid-cols-1 gap-1.5">
           ${cur.formulas.map(f => `<div class="px-2.5 py-1.5 rounded-lg bg-[#FAF7F5] border border-[#EDE6DF] font-mono text-[11px] text-[#33303E]">${f}</div>`).join('')}
         </div>
       </div>
+
+      <div class="pt-3 border-t border-[#EDE6DF] space-y-2">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-[#DE9666]">Kiểm tra nhanh môn ${cur.short}</div>
+        <p class="text-xs font-semibold text-[#33303E]">${cur.quiz.q}</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+          ${cur.quiz.opts.map((o, idx) => `
+            <button data-cfalq="${idx}" class="cfa-l1-qopt px-2.5 py-2 rounded-xl bg-[#FAF7F5] hover:bg-[#F1EFFB] border border-[#EDE6DF] text-left text-[11px] font-medium text-[#33303E] transition">
+              ${String.fromCharCode(65 + idx)}. ${o}
+            </button>
+          `).join('')}
+        </div>
+        <div id="cfa-l1-qfb" class="hidden p-2.5 rounded-xl text-[11px] leading-relaxed"></div>
+      </div>
+
       ${cur.linkQuant ? `<button id="btn-jump-quant" class="mt-3 px-3 py-1.5 rounded-xl bg-[#7C72BA] text-white text-xs font-semibold hover:bg-[#6A60A8] transition">Mở Phòng thí nghiệm Định lượng →</button>` : ''}
     `;
+    detail.querySelectorAll('.cfa-l1-qopt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const picked = parseInt(btn.dataset.cfalq, 10);
+        const fb = document.getElementById('cfa-l1-qfb');
+        fb.classList.remove('hidden');
+        if (picked === cur.quiz.ans) {
+          fb.className = 'p-2.5 rounded-xl text-[11px] leading-relaxed bg-[#E8F4EE] border border-[#B8DEC9] text-[#2F684F]';
+          fb.innerHTML = `<strong>Chính xác!</strong> ${cur.quiz.exp}`;
+          if (!state.completedCfaTopics.includes(cur.id)) {
+            state.completedCfaTopics.push(cur.id);
+            saveCfaTopics();
+            showToast(`Đã nắm vững môn ${cur.short}!`, 'success');
+            const badge = document.getElementById('cfa-done-badge');
+            if (badge) badge.textContent = `${state.completedCfaTopics.length}/${CFA_L1_TOPICS.length} môn`;
+          }
+        } else {
+          fb.className = 'p-2.5 rounded-xl text-[11px] leading-relaxed bg-[#FDECEE] border border-[#F2C2C7] text-[#A23E4B]';
+          fb.innerHTML = `<strong>Chưa đúng.</strong> ${cur.quiz.exp}`;
+        }
+      });
+    });
     const jumpBtn = document.getElementById('btn-jump-quant');
     if (jumpBtn) jumpBtn.addEventListener('click', () => switchTab('quant'));
 
