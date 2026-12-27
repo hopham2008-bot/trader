@@ -719,6 +719,47 @@
           </div>
         </div>
       </div>
+
+      <!-- Full CFA Level I (10 Topics) Interactive Hub -->
+      <div class="card-soft p-5 space-y-5 border-[#DDD8F4] bg-gradient-to-br from-white via-[#FAF9FF] to-[#EAF4FA]/50">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#7C72BA] text-white">CFA Level I • Đủ 10 môn</span>
+              <span class="text-[11px] font-semibold text-[#599CC4]">180 câu MCQ • 2 phiên × 135 phút</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-[#33303E]">Bản đồ kiến thức CFA Level I (Cập nhật 2026 & 2027)</h3>
+            <p class="text-xs text-[#6E6A7C]">Bấm vào từng môn học để xem trọng tâm & công thức cốt lõi. Từ tháng 2/2027, <strong>Quantitative Methods</strong> tăng mạnh lên <strong>11–14%</strong>.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="inline-flex rounded-xl bg-white border border-[#EDE6DF] p-0.5 text-xs">
+              <button data-cfayr="2027" class="cfa-yr-btn px-3 py-1 rounded-lg font-semibold bg-[#7C72BA] text-white">2027</button>
+              <button data-cfayr="2026" class="cfa-yr-btn px-3 py-1 rounded-lg font-medium text-[#6E6A7C] hover:text-[#33303E]">2026</button>
+            </div>
+            <span id="cfa-done-badge" class="px-2.5 py-1 rounded-xl bg-[#E8F4EE] text-[#2F684F] text-xs font-bold tabular-nums">0/10 môn</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-5 bg-white rounded-2xl border border-[#EDE6DF] p-4 flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-xs sm:text-sm text-[#33303E]">Biểu đồ trọng số đề thi (%)</h4>
+              <span id="cfa-yr-label" class="text-[10px] font-semibold text-[#7C72BA]">Chuẩn 2027</span>
+            </div>
+            <div class="relative h-72 w-full">
+              <canvas id="cfaWeightsChart"></canvas>
+            </div>
+          </div>
+          <div class="lg:col-span-7 space-y-3">
+            <div id="cfa-l1-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+            <div id="cfa-l1-detail" class="bg-white rounded-2xl border border-[#DDD8F4] p-4 text-xs sm:text-sm leading-relaxed"></div>
+          </div>
+        </div>
+
+        <div class="text-[11px] text-[#6E6A7C]">
+          Nguồn trọng số: <a href="https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-i-exam" target="_blank" rel="noopener" class="text-[#7C72BA] underline">CFA Institute</a> • <a href="https://passkeyprep.com/learn/cfa-level-1-topic-weights-2027" target="_blank" rel="noopener" class="text-[#7C72BA] underline">PasskeyPrep 2026 vs 2027</a>
+        </div>
+      </div>
     </section>
 
     <!-- ==================== TAB 4: TÀI CHÍNH ĐỊNH LƯỢNG ==================== -->
@@ -1388,6 +1429,9 @@
       return { ...s, prices, currentPrice: prices[prices.length - 1], prevPrice: prices[prices.length - 2], liveSynced: false };
     }),
     completedLessons: [],
+    completedCfaTopics: [],
+    cfaWeightYear: '2027',
+    activeCfaL1Id: 'ethics',
     activeLessonId: 'l1',
     newsFilter: 'all',
     chatMessages: [
@@ -1402,6 +1446,8 @@
   try {
     const saved = localStorage.getItem('pasteltrade_lessons_v1');
     if (saved) state.completedLessons = JSON.parse(saved);
+    const savedCfa = localStorage.getItem('sigmalab_cfa_topics_v1');
+    if (savedCfa) state.completedCfaTopics = JSON.parse(savedCfa);
   } catch (_) {}
 
   function saveProgress() {
@@ -1521,6 +1567,7 @@
   let mcChart = null;
   let mktVolatilityChart = null;
   let supplyDemandChart = null;
+  let cfaWeightsChart = null;
 
   function nowVNTime() {
     const d = new Date();
@@ -1916,6 +1963,181 @@
           scales: {
             x: { title: { display: true, text: 'Sản lượng (Q)', color: '#6E6A7C', font: { size: 11 } }, min: 0, max: 100, grid: { color: '#F0EAE4' } },
             y: { title: { display: true, text: 'Giá (P)', color: '#6E6A7C', font: { size: 11 } }, min: 0, max: 120, grid: { color: '#F0EAE4' } }
+          }
+        }
+      });
+    }
+  }
+
+  const CFA_L1_TOPICS = [
+    {
+      id: 'ethics', session: 'S1', name: 'Ethical & Professional Standards', short: 'Ethics',
+      w2026: [15, 20], w2027: [10, 15], color: '#7C72BA',
+      summary: 'Bộ Quy tắc Đạo đức (Code of Ethics) và 7 Chuẩn mực Hành nghề (Standards of Professional Conduct), cùng tiêu chuẩn GIPS®. Thường là môn trọng số cao nhất và thiên về xử lý tình huống thực tế.',
+      formulas: ['Ưu tiên lợi ích khách hàng (Fiduciary Duty)', 'Không thao túng thị trường & thông tin nội gián', 'Tách biệt rạch ròi sự kiện (Fact) và ý kiến (Opinion)']
+    },
+    {
+      id: 'quant', session: 'S1', name: 'Quantitative Methods', short: 'Quant',
+      w2026: [6, 9], w2027: [11, 14], color: '#5CA384',
+      summary: 'Nền tảng tính toán cho toàn bộ CFA: lãi suất & lợi suất, TVM/DCF, thống kê mô tả, xác suất & Bayes, kiểm định giả thuyết, hồi quy đơn và khoa học dữ liệu tài chính (AI/LLM từ 2027).',
+      formulas: ['PV = PMT·[1−(1+r)⁻ⁿ]/r + FV/(1+r)ⁿ', 'Sharpe = (Rp − Rf) / σp', 'AM ≥ GM ≥ HM  •  Y = b₀ + b₁X + ε'],
+      linkQuant: true
+    },
+    {
+      id: 'econ', session: 'S1', name: 'Economics', short: 'Economics',
+      w2026: [6, 9], w2027: [6, 9], color: '#599CC4',
+      summary: 'Vi mô (cung–cầu, độ co giãn, 4 cấu trúc thị trường), Vĩ mô (GDP, chu kỳ kinh tế, chính sách tài khóa & tiền tệ), địa chính trị và thị trường ngoại hối (FX).',
+      formulas: ['PED = %ΔQ / %ΔP', 'GDP = C + I + G + (X − M)', 'F / S = (1 + i_quote) / (1 + i_base)']
+    },
+    {
+      id: 'fsa', session: 'S1', name: 'Financial Statement Analysis', short: 'FSA',
+      w2026: [11, 14], w2027: [11, 14], color: '#DE9666',
+      summary: 'Đọc và phân tích 3 báo cáo tài chính (KQKD, Bảng cân đối, Lưu chuyển tiền tệ), hàng tồn kho (FIFO/LIFO/WAC), tài sản dài hạn, thuế TNDN, chất lượng lợi nhuận và khác biệt IFRS vs US GAAP.',
+      formulas: ['Tài sản = Nợ phải trả + Vốn chủ sở hữu', 'ROE (DuPont) = Net Margin × Asset Turnover × Leverage', 'Current Ratio = Tài sản NH / Nợ NH']
+    },
+    {
+      id: 'corp', session: 'S1', name: 'Corporate Finance', short: 'Corp Fin',
+      w2026: [6, 9], w2027: [6, 9], color: '#8F9AE6',
+      summary: 'Cấu trúc doanh nghiệp & quản trị công ty, vốn lưu động & thanh khoản, thẩm định dự án đầu tư (NPV/IRR/ROIC), cấu trúc vốn Modigliani–Miller và mô hình kinh doanh.',
+      formulas: ['NPV = Σ CFt/(1+r)ᵗ − CF₀', 'CCC = DIO + DSO − DPO', 'WACC = wₑ·rₑ + w_d·r_d·(1 − T)']
+    },
+    {
+      id: 'equity', session: 'S2', name: 'Equities', short: 'Equities',
+      w2026: [11, 14], w2027: [11, 14], color: '#4EA88F',
+      summary: 'Tổ chức thị trường cổ phiếu, chỉ số thị trường, phân tích ngành (Porter 5 Forces), định giá DCF (DDM/Gordon, FCFE) và định giá tương đối (P/E, P/B, EV/EBITDA), cùng mô hình CAPM.',
+      formulas: ['Gordon DDM: V₀ = D₁ / (r − g)', 'CAPM: E(R) = Rf + β·[E(Rm) − Rf]', 'P/E dẫn trước = Payout / (r − g)']
+    },
+    {
+      id: 'fi', session: 'S2', name: 'Fixed Income', short: 'Fixed Inc',
+      w2026: [11, 14], w2027: [11, 14], color: '#D66B77',
+      summary: 'Cấu trúc trái phiếu, định giá & lợi suất (YTM, Spot/Forward), đường cong lợi suất, rủi ro lãi suất (Duration & Convexity), phân tích tín dụng và chứng khoán hóa (ABS/MBS).',
+      formulas: ['%ΔP ≈ −ModDur·Δy + ½·Conv·(Δy)²', 'ModDur = MacDur / (1 + y)', 'YTM: giá hiện tại = Σ C/(1+y)ᵗ + Par/(1+y)ⁿ']
+    },
+    {
+      id: 'deriv', session: 'S2', name: 'Derivatives & Risk Management', short: 'Derivatives',
+      w2026: [5, 8], w2027: [6, 9], color: '#A388C8',
+      summary: 'Nguyên lý không kinh doanh chênh lệch giá (no-arbitrage), cơ chế hợp đồng Forward, Futures, Swap và Quyền chọn (Call/Put), cùng ngang giá quyền chọn Put–Call Parity.',
+      formulas: ['Call Payoff = max(0, Sₜ − X)', 'Put Payoff = max(0, X − Sₜ)', 'Put–Call Parity: c + PV(X) = p + S₀']
+    },
+    {
+      id: 'alt', session: 'S2', name: 'Alternative Investments', short: 'Alternatives',
+      w2026: [7, 10], w2027: [6, 9], color: '#E09F6E',
+      summary: 'Đặc điểm đầu tư thay thế: Quỹ phòng hộ (Hedge Funds), Private Equity/VC, Bất động sản, Hàng hóa (Commodities), Hạ tầng và tài sản số — vai trò đa dạng hóa danh mục.',
+      formulas: ['Cấu trúc phí phổ biến: 2% quản lý + 20% hiệu suất', 'MOIC = (Phân phối + NAV còn lại) / Vốn góp', 'Thanh khoản thấp & đòi hỏi thẩm định sâu']
+    },
+    {
+      id: 'pm', session: 'S2', name: 'Portfolio Construction', short: 'Portfolio',
+      w2026: [8, 12], w2027: [8, 12], color: '#5D9CC6',
+      summary: 'Lập kế hoạch đầu tư (IPS), đường biên hiệu quả Markowitz, đường thị trường vốn (CML/SML), phân bổ tài sản chiến lược, tài chính hành vi và quản trị rủi ro.',
+      formulas: ['Var(Rp) = wA²σA² + wB²σB² + 2wAwBρσAσB', 'Treynor = (Rp − Rf) / βp', 'Jensen Alpha = Rp − [Rf + βp(Rm − Rf)]']
+    }
+  ];
+
+  function saveCfaTopics() {
+    try { localStorage.setItem('sigmalab_cfa_topics_v1', JSON.stringify(state.completedCfaTopics)); } catch (_) {}
+  }
+
+  function renderCfaL1Hub() {
+    const grid = document.getElementById('cfa-l1-grid');
+    const detail = document.getElementById('cfa-l1-detail');
+    const yrLbl = document.getElementById('cfa-yr-label');
+    const doneBadge = document.getElementById('cfa-done-badge');
+    if (!grid || !detail) return;
+
+    const yr = state.cfaWeightYear;
+    if (yrLbl) yrLbl.textContent = `Chuẩn ${yr}`;
+    if (doneBadge) doneBadge.textContent = `${state.completedCfaTopics.length}/${CFA_L1_TOPICS.length} môn`;
+
+    grid.innerHTML = CFA_L1_TOPICS.map(t => {
+      const w = yr === '2027' ? t.w2027 : t.w2026;
+      const active = t.id === state.activeCfaL1Id;
+      const checked = state.completedCfaTopics.includes(t.id);
+      return `
+        <div data-cfal1="${t.id}" class="cfa-l1-card cursor-pointer rounded-xl border p-2.5 transition flex items-start justify-between gap-2 ${active ? 'bg-[#F1EFFB] border-[#B9B0E6] shadow-xs' : 'bg-white border-[#EDE6DF] hover:bg-[#FAF7F5]'}">
+          <div class="flex items-start gap-2 min-w-0">
+            <input type="checkbox" data-cfachk="${t.id}" ${checked ? 'checked' : ''} class="mt-0.5 accent-[#5CA384] rounded cursor-pointer" title="Đánh dấu đã học" />
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold text-[#33303E] truncate">${t.name}</div>
+              <div class="text-[10px] text-[#6E6A7C]">Phiên ${t.session === 'S1' ? '1' : '2'} • <span class="font-semibold text-[#7C72BA]">${w[0]}–${w[1]}%</span></div>
+            </div>
+          </div>
+          <span class="w-2.5 h-2.5 rounded-full shrink-0 mt-1" style="background:${t.color}"></span>
+        </div>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('.cfa-l1-card').forEach(card => {
+      card.addEventListener('click', (e) => {
+        if (e.target.type === 'checkbox') return;
+        state.activeCfaL1Id = card.dataset.cfal1;
+        renderCfaL1Hub();
+      });
+    });
+    grid.querySelectorAll('input[data-cfachk]').forEach(chk => {
+      chk.addEventListener('change', (e) => {
+        const id = e.target.dataset.cfachk;
+        if (e.target.checked) {
+          if (!state.completedCfaTopics.includes(id)) state.completedCfaTopics.push(id);
+        } else {
+          state.completedCfaTopics = state.completedCfaTopics.filter(x => x !== id);
+        }
+        saveCfaTopics();
+        renderCfaL1Hub();
+      });
+    });
+
+    const cur = CFA_L1_TOPICS.find(x => x.id === state.activeCfaL1Id) || CFA_L1_TOPICS[0];
+    const cw = yr === '2027' ? cur.w2027 : cur.w2026;
+    const estQ = `${Math.round(1.8 * cw[0])}–${Math.round(1.8 * cw[1])} câu`;
+    detail.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <div class="font-bold text-sm text-[#33303E]">${cur.name}</div>
+        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold text-white" style="background:${cur.color}">Trọng số ${yr}: ${cw[0]}–${cw[1]}% (~${estQ})</span>
+      </div>
+      <p class="text-xs text-[#6E6A7C] mb-3">${cur.summary}</p>
+      <div class="space-y-1.5">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-[#7C72BA]">Công thức / Trọng tâm cần nhớ</div>
+        <div class="grid grid-cols-1 gap-1.5">
+          ${cur.formulas.map(f => `<div class="px-2.5 py-1.5 rounded-lg bg-[#FAF7F5] border border-[#EDE6DF] font-mono text-[11px] text-[#33303E]">${f}</div>`).join('')}
+        </div>
+      </div>
+      ${cur.linkQuant ? `<button id="btn-jump-quant" class="mt-3 px-3 py-1.5 rounded-xl bg-[#7C72BA] text-white text-xs font-semibold hover:bg-[#6A60A8] transition">Mở Phòng thí nghiệm Định lượng →</button>` : ''}
+    `;
+    const jumpBtn = document.getElementById('btn-jump-quant');
+    if (jumpBtn) jumpBtn.addEventListener('click', () => switchTab('quant'));
+
+    // Render horizontal bar chart of midpoint weights
+    const canvas = document.getElementById('cfaWeightsChart');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const labels = CFA_L1_TOPICS.map(t => t.short);
+    const data = CFA_L1_TOPICS.map(t => {
+      const w = yr === '2027' ? t.w2027 : t.w2026;
+      return +(((w[0] + w[1]) / 2).toFixed(1));
+    });
+    const colors = CFA_L1_TOPICS.map(t => t.color);
+    if (cfaWeightsChart) {
+      cfaWeightsChart.data.datasets[0].data = data;
+      cfaWeightsChart.data.datasets[0].label = `Trọng số TB ${yr} (%)`;
+      cfaWeightsChart.update('none');
+    } else {
+      cfaWeightsChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{ label: `Trọng số TB ${yr} (%)`, data, backgroundColor: colors, borderRadius: 6, barThickness: 16 }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: (c) => `Trọng số giữa khoảng: ${c.parsed.x}%` } }
+          },
+          scales: {
+            x: { min: 0, max: 20, grid: { color: '#F0EAE4' }, ticks: { font: { size: 10 }, callback: v => v + '%' } },
+            y: { grid: { display: false }, ticks: { font: { size: 10 }, color: '#33303E' } }
           }
         }
       });
@@ -2997,6 +3219,7 @@
       renderAcademy();
       renderEconTopic();
       renderSupplyDemand();
+      renderCfaL1Hub();
     } else if (tabName === 'news') {
       renderNews();
     } else if (tabName === 'ai') {
@@ -3208,6 +3431,17 @@
     });
   });
 
+  document.querySelectorAll('.cfa-yr-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.cfaWeightYear = btn.dataset.cfayr;
+      document.querySelectorAll('.cfa-yr-btn').forEach(b => {
+        b.className = 'cfa-yr-btn px-3 py-1 rounded-lg font-medium text-[#6E6A7C] hover:text-[#33303E]';
+      });
+      btn.className = 'cfa-yr-btn px-3 py-1 rounded-lg font-semibold bg-[#7C72BA] text-white';
+      renderCfaL1Hub();
+    });
+  });
+
   document.getElementById('btn-sync-live').addEventListener('click', () => syncLiveCryptoPrices(true));
 
   window.addEventListener('DOMContentLoaded', () => {
@@ -3223,6 +3457,7 @@
     renderCfaQuiz();
     renderEconTopic();
     renderSupplyDemand();
+    renderCfaL1Hub();
     if (window.lucide) lucide.createIcons();
 
     // Start 1s real-time GMT+7 clock
