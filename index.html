@@ -428,6 +428,55 @@
         </div>
       </div>
 
+      <!-- Real-Time Market Volatility & Breadth -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+        <div class="lg:col-span-8 card-soft p-4 sm:p-5 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <h3 class="font-bold text-sm text-[#33303E]">Biểu đồ biến động thị trường thời gian thực</h3>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#F1EFFB] text-[#7C72BA]">Volatility %</span>
+            </div>
+            <div class="flex items-center gap-3 text-xs">
+              <span class="text-[#6E6A7C]">Biến động tb: <strong id="mkt-vol-now" class="text-[#7C72BA] tabular-nums">0,00%</strong></span>
+              <span class="text-[#6E6A7C]">Cao nhất: <strong id="mkt-vol-peak" class="text-[#D66B77] tabular-nums">0,00%</strong></span>
+            </div>
+          </div>
+          <div class="relative h-44 w-full">
+            <canvas id="mktVolatilityChart"></canvas>
+          </div>
+        </div>
+        <div class="lg:col-span-4 card-soft p-4 sm:p-5 flex flex-col justify-between gap-3">
+          <div>
+            <h3 class="font-bold text-sm text-[#33303E]">Độ rộng thị trường (Live)</h3>
+            <p class="text-[11px] text-[#6E6A7C]">Phân bổ mã Tăng / Đứng giá / Giảm trên tất cả các sàn</p>
+          </div>
+          <div class="space-y-2.5">
+            <div class="w-full h-3.5 rounded-full overflow-hidden flex bg-[#F0EAE4]">
+              <div id="breadth-up-bar" class="bg-[#5CA384] transition-all duration-300" style="width: 34%"></div>
+              <div id="breadth-flat-bar" class="bg-[#DE9666] transition-all duration-300" style="width: 32%"></div>
+              <div id="breadth-down-bar" class="bg-[#D66B77] transition-all duration-300" style="width: 34%"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center text-xs">
+              <div class="bg-[#E8F4EE] rounded-xl p-2">
+                <div class="text-[10px] text-[#5CA384] font-semibold">Tăng</div>
+                <div id="breadth-up-cnt" class="font-bold text-[#33303E] tabular-nums">0 mã</div>
+              </div>
+              <div class="bg-[#FDF2E9] rounded-xl p-2">
+                <div class="text-[10px] text-[#DE9666] font-semibold">Đứng giá</div>
+                <div id="breadth-flat-cnt" class="font-bold text-[#33303E] tabular-nums">0 mã</div>
+              </div>
+              <div class="bg-[#FDECEE] rounded-xl p-2">
+                <div class="text-[10px] text-[#D66B77] font-semibold">Giảm</div>
+                <div id="breadth-down-cnt" class="font-bold text-[#33303E] tabular-nums">0 mã</div>
+              </div>
+            </div>
+          </div>
+          <div class="text-[11px] px-3 py-2 rounded-xl bg-[#FAF7F5] border border-[#EDE6DF] text-[#6E6A7C]">
+            Trạng thái nhịp biến động: <strong id="mkt-regime-lbl" class="text-[#33303E]">Ổn định</strong>
+          </div>
+        </div>
+      </div>
+
       <!-- Pending Limit Orders (LO) -->
       <div class="card-soft p-4 sm:p-5 overflow-hidden">
         <div class="flex items-center justify-between mb-3">
@@ -593,6 +642,82 @@
         <div id="lesson-list" class="lg:col-span-4 space-y-2.5"></div>
         <!-- Lesson Viewer -->
         <div id="lesson-viewer" class="lg:col-span-8 card-soft p-5 sm:p-6"></div>
+      </div>
+
+      <!-- Microeconomics, Macroeconomics, Supply-Demand & Finance Hub -->
+      <div class="card-soft p-5 space-y-5 border-[#DDECE5] bg-gradient-to-br from-white via-[#F9FCFA] to-[#EAF4FA]/50">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#5CA384] text-white">Kinh tế học & Tài chính</span>
+              <span class="text-[11px] font-semibold text-[#599CC4]">Vi mô • Vĩ mô • Cung–Cầu</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-[#33303E]">Cẩm nang Kinh tế Vi mô, Vĩ mô & Mô phỏng Cung – Cầu</h3>
+            <p class="text-xs text-[#6E6A7C]">Kết nối kiến thức kinh tế học chuẩn CFA với số liệu vĩ mô Việt Nam & toàn cầu năm 2026.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-[11px]" id="econ-topic-tabs">
+            <button data-econ="micro" class="econ-tab-btn px-3 py-1.5 rounded-full font-semibold bg-[#5CA384] text-white">Vi mô & Co giãn</button>
+            <button data-econ="macro" class="econ-tab-btn px-3 py-1.5 rounded-full font-medium bg-white border border-[#EDE6DF] text-[#6E6A7C] hover:bg-[#E8F4EE]">Vĩ mô & Chu kỳ</button>
+            <button data-econ="vn2026" class="econ-tab-btn px-3 py-1.5 rounded-full font-medium bg-white border border-[#EDE6DF] text-[#6E6A7C] hover:bg-[#E8F4EE]">Số liệu VN 2026</button>
+            <button data-econ="finance" class="econ-tab-btn px-3 py-1.5 rounded-full font-medium bg-white border border-[#EDE6DF] text-[#6E6A7C] hover:bg-[#E8F4EE]">Tài chính cốt lõi</button>
+          </div>
+        </div>
+
+        <div id="econ-topic-panel" class="bg-white rounded-2xl border border-[#EDE6DF] p-4 sm:p-5 text-xs sm:text-sm text-[#33303E] leading-relaxed"></div>
+
+        <!-- Interactive Supply & Demand Chart -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-2 border-t border-[#E3EDE8]">
+          <div class="lg:col-span-5 bg-white rounded-2xl border border-[#EDE6DF] p-4 space-y-4">
+            <div>
+              <h4 class="font-bold text-sm text-[#33303E]">Mô phỏng Đường Cung – Cầu (S & D)</h4>
+              <p class="text-xs text-[#6E6A7C] mt-0.5">Kéo thanh trượt để dịch chuyển đường Cầu (D) hoặc đường Cung (S) và quan sát điểm cân bằng mới (P*, Q*).</p>
+            </div>
+            <div class="space-y-3 text-xs">
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="font-semibold text-[#599CC4]">Dịch chuyển Cầu (Demand Shift)</span>
+                  <span id="sd-d-lbl" class="font-bold text-[#599CC4] tabular-nums">0</span>
+                </div>
+                <input id="sd-d-shift" type="range" min="-30" max="30" step="5" value="0" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="font-semibold text-[#DE9666]">Dịch chuyển Cung (Supply Shift)</span>
+                  <span id="sd-s-lbl" class="font-bold text-[#DE9666] tabular-nums">0</span>
+                </div>
+                <input id="sd-s-shift" type="range" min="-30" max="30" step="5" value="0" class="w-full" />
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-[11px]">
+              <button data-d="20" data-s="0" class="sd-preset px-2.5 py-1 rounded-lg bg-[#EAF4FA] text-[#599CC4] font-semibold hover:bg-[#D8EBF6]">Lãi suất giảm (Cầu ↑)</button>
+              <button data-d="0" data-s="-20" class="sd-preset px-2.5 py-1 rounded-lg bg-[#FDECEE] text-[#D66B77] font-semibold hover:bg-[#FADCE0]">Sốc cung (Cung ↓)</button>
+              <button data-d="0" data-s="20" class="sd-preset px-2.5 py-1 rounded-lg bg-[#E8F4EE] text-[#5CA384] font-semibold hover:bg-[#D4EBDF]">Công nghệ mới (Cung ↑)</button>
+              <button data-d="0" data-s="0" class="sd-preset px-2.5 py-1 rounded-lg bg-[#FAF7F5] text-[#6E6A7C] font-medium border border-[#EDE6DF]">Đặt lại</button>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 text-center pt-1">
+              <div class="bg-[#F1EFFB] rounded-xl p-2.5">
+                <div class="text-[10px] text-[#7C72BA] font-semibold">Giá cân bằng P*</div>
+                <div id="sd-res-p" class="text-base font-bold text-[#33303E] tabular-nums">55,0</div>
+              </div>
+              <div class="bg-[#E8F4EE] rounded-xl p-2.5">
+                <div class="text-[10px] text-[#5CA384] font-semibold">Sản lượng cân bằng Q*</div>
+                <div id="sd-res-q" class="text-base font-bold text-[#33303E] tabular-nums">45,0</div>
+              </div>
+            </div>
+            <div id="sd-explain" class="text-[11px] text-[#6E6A7C] bg-[#FAF7F5] p-2.5 rounded-xl leading-relaxed">
+              Trạng thái gốc: Đường Cầu <code>P = 100 − Q</code> cắt đường Cung <code>P = 10 + Q</code> tại <strong>P* = 55</strong>, <strong>Q* = 45</strong>.
+            </div>
+          </div>
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-[#EDE6DF] p-4 flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-sm text-[#33303E]">Đồ thị Cân bằng Thị trường</h4>
+              <span class="text-[11px] text-[#6E6A7C]">So sánh với trạng thái gốc (nét đứt)</span>
+            </div>
+            <div class="relative h-72 w-full">
+              <canvas id="supplyDemandChart"></canvas>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1255,6 +1380,9 @@
     history: [], // { day, time, side, symbol, type, qty, price, total }
     flashMap: {}, // { FPT: 'up' | 'down' }
     timestamps: [],
+    mktVolHistory: [],
+    mktVolLabels: [],
+    mktVolPeak: 0,
     stocks: BASE_STOCKS.map((s, i) => {
       const prices = buildInitialHistory(s, i);
       return { ...s, prices, currentPrice: prices[prices.length - 1], prevPrice: prices[prices.length - 2], liveSynced: false };
@@ -1391,6 +1519,8 @@
   let frontierChart = null;
   let backtestChart = null;
   let mcChart = null;
+  let mktVolatilityChart = null;
+  let supplyDemandChart = null;
 
   function nowVNTime() {
     const d = new Date();
@@ -1404,6 +1534,9 @@
       const d = new Date(now - i * 2000);
       state.timestamps.push(d.toLocaleTimeString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour12: false }));
     }
+    state.mktVolLabels = state.timestamps.slice(-24);
+    state.mktVolHistory = state.mktVolLabels.map((_, idx) => +(0.35 + Math.abs(Math.sin(idx * 0.55)) * 0.45).toFixed(2));
+    state.mktVolPeak = Math.max(...state.mktVolHistory);
   }
 
   function updateClockAndSession() {
@@ -1569,6 +1702,223 @@
         }
       }
       state.pendingOrders.splice(i, 1);
+    }
+  }
+
+  function renderMarketVolatility() {
+    let up = 0, flat = 0, down = 0;
+    let absSum = 0;
+    state.stocks.forEach(s => {
+      const pct = s.prevPrice ? ((s.currentPrice - s.prevPrice) / s.prevPrice) * 100 : 0;
+      absSum += Math.abs(pct);
+      if (pct > 0.001) up++;
+      else if (pct < -0.001) down++;
+      else flat++;
+    });
+    const total = Math.max(1, state.stocks.length);
+    const upBar = document.getElementById('breadth-up-bar');
+    if (upBar) {
+      upBar.style.width = `${(up / total) * 100}%`;
+      document.getElementById('breadth-flat-bar').style.width = `${(flat / total) * 100}%`;
+      document.getElementById('breadth-down-bar').style.width = `${(down / total) * 100}%`;
+      document.getElementById('breadth-up-cnt').textContent = `${up} mã`;
+      document.getElementById('breadth-flat-cnt').textContent = `${flat} mã`;
+      document.getElementById('breadth-down-cnt').textContent = `${down} mã`;
+    }
+    const lastVol = state.mktVolHistory[state.mktVolHistory.length - 1] ?? 0;
+    const volNowEl = document.getElementById('mkt-vol-now');
+    if (volNowEl) {
+      volNowEl.textContent = fmtNum(lastVol, 2) + '%';
+      document.getElementById('mkt-vol-peak').textContent = fmtNum(state.mktVolPeak, 2) + '%';
+      const reg = document.getElementById('mkt-regime-lbl');
+      if (lastVol >= 1.2) { reg.textContent = 'Biến động mạnh'; reg.className = 'text-[#D66B77] font-bold'; }
+      else if (lastVol >= 0.7) { reg.textContent = 'Sôi động'; reg.className = 'text-[#DE9666] font-bold'; }
+      else { reg.textContent = 'Ổn định'; reg.className = 'text-[#5CA384] font-bold'; }
+    }
+
+    const canvas = document.getElementById('mktVolatilityChart');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (mktVolatilityChart) {
+      mktVolatilityChart.data.labels = state.mktVolLabels;
+      mktVolatilityChart.data.datasets[0].data = state.mktVolHistory;
+      mktVolatilityChart.update('none');
+    } else {
+      mktVolatilityChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: state.mktVolLabels,
+          datasets: [{
+            label: 'Biến động trung bình toàn thị trường (%)',
+            data: state.mktVolHistory,
+            borderColor: '#7C72BA',
+            backgroundColor: 'rgba(124, 114, 186, 0.16)',
+            borderWidth: 2,
+            fill: true,
+            pointRadius: 2,
+            pointBackgroundColor: '#7C72BA',
+            tension: 0.3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false }, ticks: { maxTicksLimit: 7, font: { size: 10 }, color: '#8A8496' } },
+            y: { position: 'right', min: 0, grid: { color: '#F0EAE4' }, ticks: { font: { size: 10 }, color: '#8A8496', callback: (v) => v.toFixed(2) + '%' } }
+          }
+        }
+      });
+    }
+  }
+
+  const ECON_TOPICS = {
+    micro: `
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="space-y-2">
+          <div class="font-bold text-[#599CC4]">1. Độ co giãn của cầu (Elasticity)</div>
+          <div class="p-2.5 rounded-xl bg-[#FAF7F5] border border-[#EDE6DF] text-xs font-mono">PED = %ΔQ / %ΔP</div>
+          <ul class="list-disc pl-4 space-y-1 text-xs text-[#6E6A7C]">
+            <li><strong>|PED| &gt; 1 (Co giãn):</strong> Tăng giá làm giảm tổng doanh thu (<code>TR = P × Q</code>), thường gặp ở hàng xa xỉ hoặc nhiều hàng thay thế.</li>
+            <li><strong>|PED| &lt; 1 (Không co giãn):</strong> Tăng giá làm tăng tổng doanh thu (điện, nước, y tế, hàng thiết yếu).</li>
+            <li><strong>Độ co giãn thu nhập (IED):</strong> &gt; 1 là hàng cao cấp, 0 đến 1 là thiết yếu, &lt; 0 là hàng thứ cấp.</li>
+          </ul>
+        </div>
+        <div class="space-y-2">
+          <div class="font-bold text-[#7C72BA]">2. 4 cấu trúc thị trường & lợi thế cạnh tranh</div>
+          <ul class="list-disc pl-4 space-y-1 text-xs text-[#6E6A7C]">
+            <li><strong>Cạnh tranh hoàn hảo:</strong> Nhiều người bán, sản phẩm đồng nhất, biên lợi nhuận dài hạn tiến về 0.</li>
+            <li><strong>Cạnh tranh độc quyền:</strong> Khác biệt hóa thương hiệu (F&B, thời trang).</li>
+            <li><strong>Độc quyền nhóm (Oligopoly):</strong> Ít doanh nghiệp lớn chi phối (ngân hàng, viễn thông, bán dẫn).</li>
+            <li><strong>Độc quyền (Monopoly):</strong> Quyền định giá cao nhất, cầu rất ít co giãn.</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    macro: `
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="space-y-2">
+          <div class="font-bold text-[#5CA384]">1. 4 pha chu kỳ kinh tế (Business Cycle)</div>
+          <div class="grid grid-cols-2 gap-2 text-xs text-center">
+            <div class="p-2 rounded-xl bg-[#E8F4EE]"><strong>Mở rộng (Expansion)</strong><br/>GDP ↑, thất nghiệp ↓</div>
+            <div class="p-2 rounded-xl bg-[#FDF2E9]"><strong>Đỉnh (Peak)</strong><br/>Lạm phát ↑, lãi suất cao</div>
+            <div class="p-2 rounded-xl bg-[#FDECEE]"><strong>Thu hẹp (Contraction)</strong><br/>Tăng trưởng chậm lại</div>
+            <div class="p-2 rounded-xl bg-[#EAF4FA]"><strong>Đáy (Trough)</strong><br/>Nới lỏng tiền tệ dần</div>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <div class="font-bold text-[#DE9666]">2. Lãi suất, lạm phát & chứng khoán</div>
+          <ul class="list-disc pl-4 space-y-1 text-xs text-[#6E6A7C]">
+            <li><strong>Lãi suất tăng:</strong> Chi phí vay tăng, tỷ lệ chiết khấu (WACC/DCF) tăng → áp lực giảm định giá P/E cổ phiếu tăng trưởng.</li>
+            <li><strong>Lạm phát vừa phải:</strong> Doanh nghiệp có quyền định giá (moat mạnh) dễ chuyển chi phí sang giá bán hơn.</li>
+            <li><strong>Tỷ giá (USD/VND):</strong> Tỷ giá căng thẳng thường khiến khối ngoại thận trọng hơn với thị trường mới nổi.</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    vn2026: `
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="space-y-2">
+          <div class="font-bold text-[#5CA384]">Bức tranh vĩ mô Việt Nam 2026</div>
+          <ul class="list-disc pl-4 space-y-1.5 text-xs text-[#6E6A7C]">
+            <li><strong>Tăng trưởng GDP:</strong> Q3/2026 tăng <strong>9,95%</strong>; lũy kế 9 tháng đầu năm <strong>+9,01%</strong>.</li>
+            <li><strong>FDI thực hiện 10T/2026:</strong> <strong>24,08 tỷ USD</strong> (+13,1% cùng kỳ).</li>
+            <li><strong>Lạm phát (CPI):</strong> Bình quân 10T <strong>4,57%</strong>; tháng 11/2026 hạ nhiệt còn <strong>3,1%</strong> YoY.</li>
+            <li><strong>Xếp hạng tín nhiệm:</strong> Moody's nâng Việt Nam lên <strong>Ba1</strong> (tháng 11/2026).</li>
+          </ul>
+        </div>
+        <div class="space-y-2">
+          <div class="font-bold text-[#7C72BA]">Mặt bằng lãi suất điều hành 2026</div>
+          <ul class="list-disc pl-4 space-y-1.5 text-xs text-[#6E6A7C]">
+            <li><strong>Việt Nam (NHNN):</strong> Tái cấp vốn <strong>4,5%/năm</strong>, tái chiết khấu <strong>3,0%/năm</strong>, trần tiền gửi &lt;6T <strong>4,75%/năm</strong>.</li>
+            <li><strong>Mỹ (Fed):</strong> <strong>3,75% – 4,00%</strong> • <strong>ECB:</strong> <strong>2,50%</strong> • <strong>BoJ:</strong> ~<strong>1,25%</strong> • <strong>PBoC LPR 1Y:</strong> <strong>3,00%</strong>.</li>
+          </ul>
+          <p class="text-[11px] text-[#6E6A7C] pt-1">Nguồn: Tạp chí Kinh tế - Tài chính, Cục Thống kê & Fili (12/2026).</p>
+        </div>
+      </div>
+    `,
+    finance: `
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="space-y-2">
+          <div class="font-bold text-[#599CC4]">1. Phân tích DuPont (ROE)</div>
+          <div class="p-2.5 rounded-xl bg-[#FAF7F5] border border-[#EDE6DF] text-xs font-mono">ROE = Biên ròng × Vòng quay TS × Đòn bẩy</div>
+          <p class="text-xs text-[#6E6A7C]">Giúp tách bạch doanh nghiệp có ROE cao do <strong>biên lợi nhuận tốt</strong>, <strong>bán hàng nhanh</strong> hay do <strong>vay nợ nhiều</strong>.</p>
+        </div>
+        <div class="space-y-2">
+          <div class="font-bold text-[#D66B77]">2. Chi phí vốn (WACC) & Nguyên tắc Vàng</div>
+          <div class="p-2.5 rounded-xl bg-[#FAF7F5] border border-[#EDE6DF] text-xs font-mono">ROIC &gt; WACC ⇒ Tạo giá trị thực</div>
+          <p class="text-xs text-[#6E6A7C]"><strong>WACC</strong> là bình quân gia quyền chi phí vốn chủ sở hữu và chi phí nợ vay sau thuế. Doanh nghiệp chỉ thực sự làm giàu cho cổ đông khi tỷ suất sinh lời trên vốn đầu tư (ROIC) vượt WACC.</p>
+        </div>
+      </div>
+    `
+  };
+  let econActiveTopic = 'micro';
+
+  function renderEconTopic() {
+    const panel = document.getElementById('econ-topic-panel');
+    if (panel) panel.innerHTML = ECON_TOPICS[econActiveTopic] || ECON_TOPICS.micro;
+  }
+
+  function renderSupplyDemand() {
+    const dShift = parseFloat(document.getElementById('sd-d-shift').value || '0');
+    const sShift = parseFloat(document.getElementById('sd-s-shift').value || '0');
+    document.getElementById('sd-d-lbl').textContent = (dShift > 0 ? '+' : '') + dShift;
+    document.getElementById('sd-s-lbl').textContent = (sShift > 0 ? '+' : '') + sShift;
+
+    // Base: Demand P = 100 - Q  |  Supply P = 10 + Q
+    // Shift right = +shift => Demand P = (100 + dShift) - Q  |  Supply P = (10 - sShift) + Q
+    const qEq = Math.max(0, Math.min(100, (90 + dShift + sShift) / 2));
+    const pEq = Math.max(0, Math.min(120, (100 + dShift) - qEq));
+
+    document.getElementById('sd-res-p').textContent = fmtNum(pEq, 1);
+    document.getElementById('sd-res-q').textContent = fmtNum(qEq, 1);
+
+    const exEl = document.getElementById('sd-explain');
+    if (dShift === 0 && sShift === 0) {
+      exEl.innerHTML = 'Trạng thái gốc: Đường Cầu <code>P = 100 − Q</code> cắt đường Cung <code>P = 10 + Q</code> tại <strong>P* = 55,0</strong>, <strong>Q* = 45,0</strong>.';
+    } else {
+      const pDir = pEq > 55 ? 'tăng' : pEq < 55 ? 'giảm' : 'không đổi';
+      const qDir = qEq > 45 ? 'tăng' : qEq < 45 ? 'giảm' : 'không đổi';
+      exEl.innerHTML = `Cân bằng mới: Giá <strong>${pDir}</strong> từ 55,0 → <strong>${fmtNum(pEq, 1)}</strong>; sản lượng <strong>${qDir}</strong> từ 45,0 → <strong>${fmtNum(qEq, 1)}</strong>.`;
+    }
+
+    const qs = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+    const baseD = qs.map(q => ({ x: q, y: 100 - q }));
+    const baseS = qs.map(q => ({ x: q, y: 10 + q }));
+    const newD = qs.map(q => ({ x: q, y: (100 + dShift) - q }));
+    const newS = qs.map(q => ({ x: q, y: (10 - sShift) + q }));
+
+    const canvas = document.getElementById('supplyDemandChart');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (supplyDemandChart) {
+      supplyDemandChart.data.datasets[2].data = newD;
+      supplyDemandChart.data.datasets[3].data = newS;
+      supplyDemandChart.data.datasets[4].data = [{ x: qEq, y: pEq }];
+      supplyDemandChart.update('none');
+    } else {
+      supplyDemandChart = new Chart(ctx, {
+        type: 'scatter',
+        data: {
+          datasets: [
+            { label: 'Cầu gốc (D₀)', data: baseD, showLine: true, fill: false, borderColor: 'rgba(89,156,196,0.35)', borderDash: [4, 4], borderWidth: 1.5, pointRadius: 0 },
+            { label: 'Cung gốc (S₀)', data: baseS, showLine: true, fill: false, borderColor: 'rgba(222,150,102,0.35)', borderDash: [4, 4], borderWidth: 1.5, pointRadius: 0 },
+            { label: 'Đường Cầu (D)', data: newD, showLine: true, fill: false, borderColor: '#599CC4', borderWidth: 2.5, pointRadius: 0 },
+            { label: 'Đường Cung (S)', data: newS, showLine: true, fill: false, borderColor: '#DE9666', borderWidth: 2.5, pointRadius: 0 },
+            { label: 'Điểm cân bằng (P*, Q*)', data: [{ x: qEq, y: pEq }], backgroundColor: '#7C72BA', borderColor: '#FFFFFF', borderWidth: 2, pointRadius: 8, pointHoverRadius: 10 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'top', labels: { font: { size: 10 }, boxWidth: 12, color: '#6E6A7C' } } },
+          scales: {
+            x: { title: { display: true, text: 'Sản lượng (Q)', color: '#6E6A7C', font: { size: 11 } }, min: 0, max: 100, grid: { color: '#F0EAE4' } },
+            y: { title: { display: true, text: 'Giá (P)', color: '#6E6A7C', font: { size: 11 } }, min: 0, max: 120, grid: { color: '#F0EAE4' } }
+          }
+        }
+      });
     }
   }
 
@@ -1879,6 +2229,7 @@
     renderOrderBook();
     renderPendingOrders();
     renderPortfolioAndHistory();
+    renderMarketVolatility();
   }
 
   // ============================
@@ -1907,6 +2258,17 @@
       s.prices.push(next);
       if (s.prices.length > 150) s.prices.shift();
     });
+
+    // Compute cross-market average absolute tick move (%)
+    let absMoveSum = 0;
+    state.stocks.forEach(s => {
+      if (s.prevPrice > 0) absMoveSum += Math.abs((s.currentPrice - s.prevPrice) / s.prevPrice) * 100;
+    });
+    const avgMove = +(absMoveSum / Math.max(1, state.stocks.length)).toFixed(2);
+    state.mktVolLabels.push(ts);
+    state.mktVolHistory.push(avgMove);
+    if (avgMove > state.mktVolPeak) state.mktVolPeak = avgMove;
+    if (state.mktVolLabels.length > 30) { state.mktVolLabels.shift(); state.mktVolHistory.shift(); }
 
     matchPendingOrders();
     if (state.orderType === 'MP') syncOrderPrice();
@@ -2633,6 +2995,8 @@
       renderCfaQuiz();
     } else if (tabName === 'academy') {
       renderAcademy();
+      renderEconTopic();
+      renderSupplyDemand();
     } else if (tabName === 'news') {
       renderNews();
     } else if (tabName === 'ai') {
@@ -2823,6 +3187,27 @@
     renderCfaQuiz();
   });
 
+  document.querySelectorAll('.econ-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      econActiveTopic = btn.dataset.econ;
+      document.querySelectorAll('.econ-tab-btn').forEach(b => {
+        b.className = 'econ-tab-btn px-3 py-1.5 rounded-full font-medium bg-white border border-[#EDE6DF] text-[#6E6A7C] hover:bg-[#E8F4EE]';
+      });
+      btn.className = 'econ-tab-btn px-3 py-1.5 rounded-full font-semibold bg-[#5CA384] text-white';
+      renderEconTopic();
+    });
+  });
+  ['sd-d-shift', 'sd-s-shift'].forEach(id => {
+    document.getElementById(id).addEventListener('input', renderSupplyDemand);
+  });
+  document.querySelectorAll('.sd-preset').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.getElementById('sd-d-shift').value = btn.dataset.d;
+      document.getElementById('sd-s-shift').value = btn.dataset.s;
+      renderSupplyDemand();
+    });
+  });
+
   document.getElementById('btn-sync-live').addEventListener('click', () => syncLiveCryptoPrices(true));
 
   window.addEventListener('DOMContentLoaded', () => {
@@ -2836,6 +3221,8 @@
     renderCfaTopic();
     updateTVM();
     renderCfaQuiz();
+    renderEconTopic();
+    renderSupplyDemand();
     if (window.lucide) lucide.createIcons();
 
     // Start 1s real-time GMT+7 clock
