@@ -763,6 +763,91 @@
           </div>
         </div>
       </div>
+
+      <!-- Tool 5: CFA Level I Quantitative Methods (2026) Knowledge Hub & TVM Calculator -->
+      <div class="card-soft p-5 space-y-5 border-[#DDD8F4] bg-gradient-to-br from-white via-[#FAF9FF] to-[#F1EFFB]/50">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#7C72BA] text-white">CFA Level I • 2026</span>
+              <span class="text-[11px] font-semibold text-[#7C72BA]">Quantitative Methods</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-[#33303E]">5. Tổng hợp kiến thức & Công thức chuẩn CFA Quantitative Methods</h3>
+            <p class="text-xs text-[#6E6A7C]">Bám sát khung chương trình CFA Level I (Rates & Returns, TVM, Thống kê, Kiểm định giả thuyết, Hồi quy tuyến tính).</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-[11px]" id="cfa-topic-tabs">
+            <button data-cfa="rates" class="cfa-tab-btn px-3 py-1.5 rounded-full font-semibold bg-[#7C72BA] text-white">Rates & Returns</button>
+            <button data-cfa="stats" class="cfa-tab-btn px-3 py-1.5 rounded-full font-medium bg-white border border-[#EDE6DF] text-[#6E6A7C] hover:bg-[#F1EFFB]">Xác suất & Bayes</button>
+            <button data-cfa="hypo" class="cfa-tab-btn px-3 py-1.5 rounded-full font-medium bg-white border border-[#EDE6DF] text-[#6E6A7C] hover:bg-[#F1EFFB]">Kiểm định (6 bước)</button>
+            <button data-cfa="reg" class="cfa-tab-btn px-3 py-1.5 rounded-full font-medium bg-white border border-[#EDE6DF] text-[#6E6A7C] hover:bg-[#F1EFFB]">Hồi quy tuyến tính</button>
+          </div>
+        </div>
+
+        <div id="cfa-topic-panel" class="bg-white rounded-2xl border border-[#EDE6DF] p-4 sm:p-5 text-xs sm:text-sm text-[#33303E] leading-relaxed"></div>
+
+        <!-- TVM / DCF Interactive Calculator + Quick CFA Quiz -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-2 border-t border-[#E6E1F3]">
+          <div class="lg:col-span-6 bg-white rounded-2xl border border-[#EDE6DF] p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-sm text-[#33303E]">Máy tính Giá trị tiền tệ theo thời gian (TVM / DCF)</h4>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#E8F4EE] text-[#5CA384]">PV / FV / Perpetuity</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+              <div>
+                <label class="block text-[#6E6A7C] mb-1">Dòng tiền đều PMT (tr ₫/năm)</label>
+                <input id="tvm-pmt" type="number" value="20" min="0" step="1" class="w-full px-3 py-1.5 rounded-xl bg-[#FAF7F5] border border-[#EDE6DF] font-semibold tabular-nums" />
+              </div>
+              <div>
+                <label class="block text-[#6E6A7C] mb-1">Giá trị cuối kỳ FV (tr ₫)</label>
+                <input id="tvm-fv" type="number" value="100" min="0" step="5" class="w-full px-3 py-1.5 rounded-xl bg-[#FAF7F5] border border-[#EDE6DF] font-semibold tabular-nums" />
+              </div>
+              <div>
+                <label class="block text-[#6E6A7C] mb-1">Lãi suất chiết khấu r (%/năm)</label>
+                <input id="tvm-r" type="number" value="8" min="0.5" max="50" step="0.5" class="w-full px-3 py-1.5 rounded-xl bg-[#FAF7F5] border border-[#EDE6DF] font-semibold tabular-nums" />
+              </div>
+              <div>
+                <label class="block text-[#6E6A7C] mb-1">Số kỳ n (năm)</label>
+                <input id="tvm-n" type="number" value="5" min="1" max="50" step="1" class="w-full px-3 py-1.5 rounded-xl bg-[#FAF7F5] border border-[#EDE6DF] font-semibold tabular-nums" />
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center pt-1">
+              <div class="bg-[#F1EFFB] rounded-xl p-2.5">
+                <div class="text-[10px] text-[#7C72BA] font-medium">PV (Hiện giá)</div>
+                <div id="tvm-res-pv" class="text-sm font-bold text-[#33303E] tabular-nums">147,91 tr</div>
+              </div>
+              <div class="bg-[#E8F4EE] rounded-xl p-2.5">
+                <div class="text-[10px] text-[#5CA384] font-medium">FV tích lũy PMT</div>
+                <div id="tvm-res-fv" class="text-sm font-bold text-[#33303E] tabular-nums">117,33 tr</div>
+              </div>
+              <div class="bg-[#FDF2E9] rounded-xl p-2.5">
+                <div class="text-[10px] text-[#DE9666] font-medium">Perpetuity (PMT/r)</div>
+                <div id="tvm-res-perp" class="text-sm font-bold text-[#33303E] tabular-nums">250,00 tr</div>
+              </div>
+            </div>
+            <div class="text-[11px] text-[#6E6A7C]">
+              Công thức: <code>PV = PMT × [1 − (1+r)<sup>−n</sup>] / r + FV / (1+r)<sup>n</sup></code>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 bg-white rounded-2xl border border-[#EDE6DF] p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-sm text-[#33303E]">Kiểm tra nhanh CFA Quant</h4>
+              <span id="cfa-quiz-counter" class="text-[11px] font-semibold text-[#7C72BA]">Câu 1 / 3</span>
+            </div>
+            <p id="cfa-quiz-q" class="text-xs sm:text-sm font-semibold text-[#33303E] leading-snug"></p>
+            <div id="cfa-quiz-opts" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+            <div id="cfa-quiz-fb" class="hidden p-2.5 rounded-xl text-xs leading-relaxed"></div>
+            <div class="flex justify-end">
+              <button id="btn-cfa-next-q" class="px-3 py-1.5 rounded-xl bg-[#FAF7F5] hover:bg-[#F1EFFB] border border-[#EDE6DF] text-xs font-semibold text-[#7C72BA] transition">Câu tiếp theo →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-[11px] text-[#6E6A7C] flex flex-wrap items-center justify-between gap-2 pt-1">
+          <span>Nguồn tham khảo: <a href="https://www.cfainstitute.org/sites/default/files/docs/programs/cfa-program/2026-l1-topics-combined.pdf" target="_blank" rel="noopener" class="text-[#7C72BA] underline">CFA Institute 2026 Topic Outlines</a> • <a href="https://300hours.com/cfa-level-1-quantitative-methods-cheat-sheet/" target="_blank" rel="noopener" class="text-[#7C72BA] underline">300Hours Cheat Sheet</a></span>
+        </div>
+      </div>
+
     </section>
 
     <!-- ==================== TAB 5: TIN TỨC & THỊ TRƯỜNG ==================== -->
@@ -2282,6 +2367,166 @@
     document.getElementById('res-cagr').textContent = `${cagr >= 0 ? '+' : ''}${fmtNum(cagr, 2)}%`;
   }
 
+  const CFA_TOPICS = {
+    rates: `
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="space-y-2">
+          <div class="font-bold text-[#7C72BA]">1. Cấu trúc lãi suất yêu cầu</div>
+          <div class="p-2.5 rounded-xl bg-[#FAF7F5] border border-[#EDE6DF] text-xs font-mono">r = r_real + IP + DRP + LP + MP</div>
+          <p class="text-xs text-[#6E6A7C]">Gồm lãi suất thực phi rủi ro (<strong>r<sub>real</sub></strong>), phần bù lạm phát (<strong>IP</strong>), rủi ro vỡ nợ (<strong>DRP</strong>), thanh khoản (<strong>LP</strong>) và kỳ hạn (<strong>MP</strong>). Theo xấp xỉ Fisher: <em>Lãi suất danh nghĩa ≈ Lãi suất thực + Lạm phát kỳ vọng</em>.</p>
+        </div>
+        <div class="space-y-2">
+          <div class="font-bold text-[#5CA384]">2. Ba loại lợi suất trung bình & So sánh</div>
+          <ul class="list-disc pl-4 space-y-1 text-xs text-[#6E6A7C]">
+            <li><strong>Arithmetic Mean (AM):</strong> Trung bình cộng — dùng ước tính lợi suất kỳ tới.</li>
+            <li><strong>Geometric Mean (GM / TWR):</strong> Tăng trưởng kép thực tế — dùng đánh giá hiệu suất quá khứ.</li>
+            <li><strong>Harmonic Mean (HM):</strong> Dùng cho chiến lược mua bình quân giá (DCA).</li>
+            <li>Luôn thỏa mãn: <strong>AM ≥ GM ≥ HM</strong>.</li>
+          </ul>
+          <p class="text-xs text-[#6E6A7C]"><strong>MWR (IRR)</strong> phản ánh dòng tiền nạp/rút của nhà đầu tư, trong khi <strong>TWR</strong> dùng để so sánh công bằng giữa các quỹ đầu tư.</p>
+        </div>
+      </div>
+    `,
+    stats: `
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="space-y-2">
+          <div class="font-bold text-[#599CC4]">1. Phân phối chuẩn (Normal Distribution)</div>
+          <div class="grid grid-cols-2 gap-2 text-xs text-center">
+            <div class="p-2 rounded-xl bg-[#EAF4FA]"><strong>μ ± 1,00σ</strong><br/>≈ 68% dữ liệu</div>
+            <div class="p-2 rounded-xl bg-[#E8F4EE]"><strong>μ ± 1,65σ</strong><br/>≈ 90% dữ liệu</div>
+            <div class="p-2 rounded-xl bg-[#F1EFFB]"><strong>μ ± 1,96σ</strong><br/>≈ 95% dữ liệu</div>
+            <div class="p-2 rounded-xl bg-[#FDF2E9]"><strong>μ ± 2,58σ</strong><br/>≈ 99% dữ liệu</div>
+          </div>
+          <p class="text-xs text-[#6E6A7C]">Ứng dụng trực tiếp vào <strong>VaR 95%</strong> (1 đuôi: <code>1,645σ</code>) và xây dựng khoảng tin cậy lợi suất.</p>
+        </div>
+        <div class="space-y-2">
+          <div class="font-bold text-[#7C72BA]">2. Xác suất có điều kiện & Định lý Bayes</div>
+          <div class="p-2.5 rounded-xl bg-[#FAF7F5] border border-[#EDE6DF] text-xs font-mono">P(Event | Info) = [P(Info | Event) / P(Info)] × P(Event)</div>
+          <p class="text-xs text-[#6E6A7C]">Giúp nhà đầu tư định lượng <strong>cập nhật xác suất dự báo</strong> mỗi khi có thông tin mới (báo cáo lợi nhuận, quyết định lãi suất Fed...). Phương sai danh mục 2 tài sản: <code>Var(Rp) = wA²σA² + wB²σB² + 2·wA·wB·ρ·σA·σB</code>.</p>
+        </div>
+      </div>
+    `,
+    hypo: `
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="space-y-2">
+          <div class="font-bold text-[#DE9666]">6 bước kiểm định giả thuyết chuẩn CFA</div>
+          <ol class="list-decimal pl-4 space-y-1 text-xs text-[#6E6A7C]">
+            <li>Phát biểu giả thuyết không (<strong>H₀</strong>) và đối thuyết (<strong>Hₐ</strong>).</li>
+            <li>Chọn thống kê kiểm định phù hợp (<em>t-stat, z-stat, χ², F-test</em>).</li>
+            <li>Xác định mức ý nghĩa <strong>α</strong> (thường 1%, 5%, 10%).</li>
+            <li>Nêu quy tắc ra quyết định (giá trị tới hạn hoặc <em>p-value</em>).</li>
+            <li>Thu thập dữ liệu và tính giá trị thống kê kiểm định.</li>
+            <li>Kết luận bác bỏ hay chưa đủ cơ sở bác bỏ <strong>H₀</strong>.</li>
+          </ol>
+        </div>
+        <div class="space-y-2">
+          <div class="font-bold text-[#D66B77]">Bảng chọn phân phối nhanh</div>
+          <ul class="list-disc pl-4 space-y-1.5 text-xs text-[#6E6A7C]">
+            <li><strong>t-test (df = n − 1):</strong> Kiểm định trung bình khi chưa biết phương sai tổng thể (phổ biến nhất trong tài chính).</li>
+            <li><strong>Chi-square (χ²):</strong> Kiểm định một phương sai đơn lẻ <code>(n−1)s² / σ₀²</code> hoặc tính độc lập.</li>
+            <li><strong>F-test:</strong> So sánh sự bằng nhau của hai phương sai.</li>
+            <li><strong>Spearman Rank:</strong> Tương quan phi tham số khi dữ liệu có ngoại lai (outliers).</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    reg: `
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="space-y-2">
+          <div class="font-bold text-[#7C72BA]">1. Mô hình hồi quy tuyến tính đơn</div>
+          <div class="p-2.5 rounded-xl bg-[#FAF7F5] border border-[#EDE6DF] text-xs font-mono">Y = b₀ + b₁·X + ε</div>
+          <p class="text-xs text-[#6E6A7C]">Trong tài chính, hồi quy lợi suất cổ phiếu (<em>Y</em>) theo lợi suất VN-Index (<em>X</em>) giúp ước lượng <strong>Alpha (b₀)</strong> và hệ số rủi ro hệ thống <strong>Beta (b₁)</strong>.</p>
+          <p class="text-xs text-[#6E6A7C]">Phân rã biến thiên: <strong>SST = SSR + SSE</strong>, hệ số xác định <strong>R² = SSR / SST</strong> đo tỷ lệ biến thiên của <em>Y</em> được giải thích bởi <em>X</em>.</p>
+        </div>
+        <div class="space-y-2">
+          <div class="font-bold text-[#5CA384]">2. 4 giả định cốt lõi của hồi quy đơn</div>
+          <ul class="list-disc pl-4 space-y-1 text-xs text-[#6E6A7C]">
+            <li><strong>Tuyến tính:</strong> Mối quan hệ giữa X và Y có dạng đường thẳng.</li>
+            <li><strong>Homoscedasticity:</strong> Phương sai phần dư ε không đổi qua mọi quan sát.</li>
+            <li><strong>Độc lập:</strong> Phần dư không tự tương quan với nhau.</li>
+            <li><strong>Phân phối chuẩn:</strong> Phần dư tuân theo phân phối chuẩn.</li>
+          </ul>
+          <p class="text-xs text-[#6E6A7C]">Sai số chuẩn ước lượng: <code>Se = √[SSE / (n − 2)]</code>.</p>
+        </div>
+      </div>
+    `
+  };
+
+  const CFA_QUIZ = [
+    {
+      q: 'Với cùng một chuỗi tỷ suất sinh lời dương nhưng biến động qua các năm, thứ tự nào sau đây luôn đúng?',
+      opts: ['GM > AM > HM', 'AM > GM > HM', 'HM > AM > GM', 'AM = GM = HM'],
+      ans: 1,
+      exp: 'Theo bất đẳng thức trung bình, với dữ liệu dương có biến động, luôn có Arithmetic Mean (AM) > Geometric Mean (GM) > Harmonic Mean (HM).'
+    },
+    {
+      q: 'Trong phân phối chuẩn, khoảng giá trị μ ± 1,96σ chứa xấp xỉ bao nhiêu % quan sát?',
+      opts: ['68%', '90%', '95%', '99%'],
+      ans: 2,
+      exp: 'Quy tắc thực nghiệm CFA: ±1σ ≈ 68%, ±1,65σ ≈ 90%, ±1,96σ ≈ 95% và ±2,58σ ≈ 99%.'
+    },
+    {
+      q: 'Kiểm định nào dùng để đánh giá phương sai mẫu có bằng một phương sai giả thuyết của tổng thể hay không?',
+      opts: ['t-test', 'Chi-square (χ²)', 'Spearman Rank', 'z-test'],
+      ans: 1,
+      exp: 'Kiểm định Chi-square (χ² = (n−1)s² / σ₀²) dùng để kiểm định một phương sai đơn lẻ.'
+    }
+  ];
+  let cfaActiveTopic = 'rates';
+  let cfaQuizIdx = 0;
+
+  function renderCfaTopic() {
+    const panel = document.getElementById('cfa-topic-panel');
+    if (panel) panel.innerHTML = CFA_TOPICS[cfaActiveTopic] || CFA_TOPICS.rates;
+  }
+
+  function updateTVM() {
+    const pmt = Math.max(0, parseFloat(document.getElementById('tvm-pmt').value || '0'));
+    const fv = Math.max(0, parseFloat(document.getElementById('tvm-fv').value || '0'));
+    const r = Math.max(0.001, parseFloat(document.getElementById('tvm-r').value || '8') / 100);
+    const n = Math.max(1, parseInt(document.getElementById('tvm-n').value || '5', 10));
+
+    const pvAnnuity = pmt * ((1 - Math.pow(1 + r, -n)) / r);
+    const pvLump = fv / Math.pow(1 + r, n);
+    const pvTotal = pvAnnuity + pvLump;
+    const fvAnnuity = pmt * ((Math.pow(1 + r, n) - 1) / r);
+    const perp = pmt / r;
+
+    document.getElementById('tvm-res-pv').textContent = fmtNum(pvTotal, 2) + ' tr';
+    document.getElementById('tvm-res-fv').textContent = fmtNum(fvAnnuity, 2) + ' tr';
+    document.getElementById('tvm-res-perp').textContent = fmtNum(perp, 2) + ' tr';
+  }
+
+  function renderCfaQuiz() {
+    const item = CFA_QUIZ[cfaQuizIdx];
+    const qEl = document.getElementById('cfa-quiz-q');
+    const optsEl = document.getElementById('cfa-quiz-opts');
+    const fbEl = document.getElementById('cfa-quiz-fb');
+    const cntEl = document.getElementById('cfa-quiz-counter');
+    if (!qEl || !optsEl) return;
+    cntEl.textContent = `Câu ${cfaQuizIdx + 1} / ${CFA_QUIZ.length}`;
+    qEl.textContent = item.q;
+    fbEl.classList.add('hidden');
+    optsEl.innerHTML = item.opts.map((o, i) => `
+      <button data-cidx="${i}" class="cfa-q-opt px-3 py-2 rounded-xl bg-[#FAF7F5] hover:bg-[#F1EFFB] border border-[#EDE6DF] text-left text-xs font-medium text-[#33303E] transition">
+        ${String.fromCharCode(65 + i)}. ${o}
+      </button>
+    `).join('');
+    optsEl.querySelectorAll('.cfa-q-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const picked = parseInt(btn.dataset.cidx, 10);
+        fbEl.classList.remove('hidden');
+        if (picked === item.ans) {
+          fbEl.className = 'p-2.5 rounded-xl text-xs leading-relaxed bg-[#E8F4EE] border border-[#B8DEC9] text-[#2F684F]';
+          fbEl.innerHTML = `<strong>Chính xác!</strong> ${item.exp}`;
+        } else {
+          fbEl.className = 'p-2.5 rounded-xl text-xs leading-relaxed bg-[#FDECEE] border border-[#F2C2C7] text-[#A23E4B]';
+          fbEl.innerHTML = `<strong>Chưa đúng.</strong> ${item.exp}`;
+        }
+      });
+    });
+  }
+
   // ============================
   // 12. NEWS & MARKET SENTIMENT
   // ============================
@@ -2354,6 +2599,9 @@
       updateQuantBacktest();
       if (!mcChart) runMonteCarlo();
       updateVarAndCagr();
+      renderCfaTopic();
+      updateTVM();
+      renderCfaQuiz();
     } else if (tabName === 'academy') {
       renderAcademy();
     } else if (tabName === 'news') {
@@ -2518,6 +2766,24 @@
   // ============================
   // 14. INITIALIZE
   // ============================
+  document.querySelectorAll('.cfa-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      cfaActiveTopic = btn.dataset.cfa;
+      document.querySelectorAll('.cfa-tab-btn').forEach(b => {
+        b.className = 'cfa-tab-btn px-3 py-1.5 rounded-full font-medium bg-white border border-[#EDE6DF] text-[#6E6A7C] hover:bg-[#F1EFFB]';
+      });
+      btn.className = 'cfa-tab-btn px-3 py-1.5 rounded-full font-semibold bg-[#7C72BA] text-white';
+      renderCfaTopic();
+    });
+  });
+  ['tvm-pmt', 'tvm-fv', 'tvm-r', 'tvm-n'].forEach(id => {
+    document.getElementById(id).addEventListener('input', updateTVM);
+  });
+  document.getElementById('btn-cfa-next-q').addEventListener('click', () => {
+    cfaQuizIdx = (cfaQuizIdx + 1) % CFA_QUIZ.length;
+    renderCfaQuiz();
+  });
+
   document.getElementById('btn-sync-live').addEventListener('click', () => syncLiveCryptoPrices(true));
 
   window.addEventListener('DOMContentLoaded', () => {
@@ -2528,6 +2794,9 @@
     renderChat();
     renderAcademy();
     renderNews();
+    renderCfaTopic();
+    updateTVM();
+    renderCfaQuiz();
     if (window.lucide) lucide.createIcons();
 
     // Start 1s real-time GMT+7 clock
